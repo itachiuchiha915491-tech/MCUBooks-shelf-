@@ -310,22 +310,23 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 <script>
 (() => {
   // Replace each poster ('images/...') and pdf ('pdfs/...' or Google Drive link) with your real files
-  const FILMS = [
-    { id:'ironman',   t:'Iron Man',       sub:'TONY STARK',       y:2008, phase:'AVENGERS',    color:'#8a1c1c', poster:'images/iron-man.jpg',       pdf:'pdfs/Iron_Man_Complete.pdf', p:'Complete Iron Man archive file (4.47 MB).' },
-    { id:'hulk',      t:'Hulk',           sub:'BRUCE BANNER',     y:2008, phase:'AVENGERS',    color:'#436436', poster:'images/hulk.jpg',           pdf:'pdfs/Hulk_Bruce_Banner.pdf', p:'Complete Hulk / Bruce Banner archive file (2.92 MB).' },
-    { id:'warmach',   t:'War Machine',    sub:'JAMES RHODES',     y:2010, phase:'AVENGERS',    color:'#4f5357', poster:'images/war-machine.jpg',    pdf:'pdfs/War_Machine.pdf',       p:'Complete War Machine archive file (1.75 MB).' },
-    { id:'thor',      t:'Thor',           sub:'ODINSON',          y:2011, phase:'AVENGERS',    color:'#23526e', poster:'images/thor.jpg',           pdf:'pdfs/Thor_Complete.pdf',     p:'Complete Thor archive file (5.86 MB).' },
-    { id:'widow',     t:'Black Widow',    sub:'NATASHA ROMANOFF', y:2012, phase:'AVENGERS',    color:'#1c1c1e', poster:'images/black-widow.jpg',    pdf:'pdfs/Black_Widow.pdf',       p:'Complete Black Widow archive file (3.05 MB).' },
-    { id:'hawkeye',   t:'Hawkeye',        sub:'CLINT BARTON',     y:2012, phase:'AVENGERS',    color:'#4f3063', poster:'images/hawkeye.jpg',        pdf:'pdfs/Hawkeye_Complete.pdf',  p:'Complete Hawkeye archive file (2.10 MB).' },
-    { id:'scarlet',   t:'Scarlet Witch',  sub:'WANDA MAXIMOFF',   y:2015, phase:'HEROES',      color:'#7a1c33', poster:'images/scarlet-witch.jpg',  pdf:'pdfs/Scarlet_Witch.pdf',     p:'Complete Scarlet Witch archive file (2.51 MB).' },
-    { id:'vision',    t:'Vision',         sub:'SYNTHEZOID',       y:2015, phase:'HEROES',      color:'#2b6d6b', poster:'images/vision.jpg',         pdf:'pdfs/Vision_Complete.pdf',   p:'Complete Vision archive file (2.27 MB).' },
-    { id:'panther',   t:'Black Panther',  sub:"T'CHALLA",         y:2016, phase:'HEROES',      color:'#262626', poster:'images/black-panther.jpg',  pdf:'pdfs/Black_Panther.pdf',     p:'Complete Black Panther archive file (2.70 MB).' },
-    { id:'spidey',    t:'Spider-Man',     sub:'PETER PARKER',     y:2016, phase:'HEROES',      color:'#b22222', poster:'images/spider-man.jpg',     pdf:'pdfs/Spider_Man.pdf',        p:'Complete Spider-Man archive file (4.45 MB).' },
-    { id:'capmarvel', t:'Captain Marvel', sub:'CAROL DANVERS',    y:2019, phase:'HEROES',      color:'#1f3d7a', poster:'images/captain-marvel.jpg', pdf:'pdfs/Captain_Marvel.pdf',    p:'Complete Captain Marvel archive file (2.74 MB).' },
-    { id:'sw1',       t:'Secret Wars 1',  sub:'EVENT FILE',       y:2015, phase:'SECRET WARS', color:'#333945', poster:'images/secret-wars-1.jpg',  pdf:'pdfs/Secret_Wars_1.pdf',     p:'Secret Wars archive (36.31 MB).' },
-    { id:'sw2',       t:'Secret Wars 2',  sub:'EVENT FILE',       y:2015, phase:'SECRET WARS', color:'#3f344d', poster:'images/secret-wars-2.jpg',  pdf:'pdfs/Secret_Wars_2.pdf',     p:'Secret Wars archive (64.71 MB).' },
-    { id:'sw3',       t:'Secret Wars 3',  sub:'EVENT FILE',       y:2015, phase:'SECRET WARS', color:'#2e4038', poster:'images/secret-wars-3.jpg',  pdf:'pdfs/Secret_Wars_3.pdf',     p:'Secret Wars archive (52.34 MB).' }
+    const FILMS = [
+    { id:'ironman',   t:'Iron Man',       sub:'TONY STARK',       y:2008, phase:'AVENGERS',    color:'#8a1c1c', poster:'iron-man.jpg',       pdf:'pdfs/Iron_Man_Complete.pdf', p:'Complete Iron Man archive file (4.47 MB).' },
+    { id:'hulk',      t:'Hulk',           sub:'BRUCE BANNER',     y:2008, phase:'AVENGERS',    color:'#436436', poster:'hulk.jpg',           pdf:'pdfs/Hulk_Bruce_Banner.pdf', p:'Complete Hulk / Bruce Banner archive file (2.92 MB).' },
+    { id:'warmach',   t:'War Machine',    sub:'JAMES RHODES',     y:2010, phase:'AVENGERS',    color:'#4f5357', poster:'war-machine.jpg',    pdf:'pdfs/War_Machine.pdf',       p:'Complete War Machine archive file (1.75 MB).' },
+    { id:'thor',      t:'Thor',           sub:'ODINSON',          y:2011, phase:'AVENGERS',    color:'#23526e', poster:'thor.jpg',           pdf:'pdfs/Thor_Complete.pdf',     p:'Complete Thor archive file (5.86 MB).' },
+    { id:'widow',     t:'Black Widow',    sub:'NATASHA ROMANOFF', y:2012, phase:'AVENGERS',    color:'#1c1c1e', poster:'black-widow.jpg',    pdf:'pdfs/Black_Widow.pdf',       p:'Complete Black Widow archive file (3.05 MB).' },
+    { id:'hawkeye',   t:'Hawkeye',        sub:'CLINT BARTON',     y:2012, phase:'AVENGERS',    color:'#4f3063', poster:'hawkeye.jpg',        pdf:'pdfs/Hawkeye_Complete.pdf',  p:'Complete Hawkeye archive file (2.10 MB).' },
+    { id:'scarlet',   t:'Scarlet Witch',  sub:'WANDA MAXIMOFF',   y:2015, phase:'HEROES',      color:'#7a1c33', poster:'scarlet-witch.jpg',  pdf:'pdfs/Scarlet_Witch.pdf',     p:'Complete Scarlet Witch archive file (2.51 MB).' },
+    { id:'vision',    t:'Vision',         sub:'SYNTHEZOID',       y:2015, phase:'HEROES',      color:'#2b6d6b', poster:'vision.jpg',         pdf:'pdfs/Vision_Complete.pdf',   p:'Complete Vision archive file (2.27 MB).' },
+    { id:'panther',   t:'Black Panther',  sub:"T'CHALLA",         y:2016, phase:'HEROES',      color:'#262626', poster:'black-panther.jpg',  pdf:'pdfs/Black_Panther.pdf',     p:'Complete Black Panther archive file (2.70 MB).' },
+    { id:'spidey',    t:'Spider-Man',     sub:'PETER PARKER',     y:2016, phase:'HEROES',      color:'#b22222', poster:'spider-man.jpg',     pdf:'pdfs/Spider_Man.pdf',        p:'Complete Spider-Man archive file (4.45 MB).' },
+    { id:'capmarvel', t:'Captain Marvel', sub:'CAROL DANVERS',    y:2019, phase:'HEROES',      color:'#1f3d7a', poster:'captain-marvel.jpg', pdf:'pdfs/Captain_Marvel.pdf',    p:'Complete Captain Marvel archive file (2.74 MB).' },
+    { id:'sw1',       t:'Secret Wars 1',  sub:'EVENT FILE',       y:2015, phase:'SECRET WARS', color:'#333945', poster:'secret-wars-1.jpg',  pdf:'pdfs/Secret_Wars_1.pdf',     p:'Secret Wars archive (36.31 MB).' },
+    { id:'sw2',       t:'Secret Wars 2',  sub:'EVENT FILE',       y:2015, phase:'SECRET WARS', color:'#3f344d', poster:'secret-wars-2.jpg',  pdf:'pdfs/Secret_Wars_2.pdf',     p:'Secret Wars archive (64.71 MB).' },
+    { id:'sw3',       t:'Secret Wars 3',  sub:'EVENT FILE',       y:2015, phase:'SECRET WARS', color:'#2e4038', poster:'secret-wars-3.jpg',  pdf:'pdfs/Secret_Wars_3.pdf',     p:'Secret Wars archive (52.34 MB).' }
   ];
+
 
   const N = FILMS.length, COPIES = 3, START = 0;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
