@@ -361,38 +361,80 @@ function close(){
 }
 const hasRM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 // ---- playback: needle drop, spin and a small generated groove (no files)
-let ac=null,nodes=[],timer=0;
-function start(){
- if(open<0||playing)return;playing=true;room.classList.add('is-play');
- try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();
-  const out=ac.createGain();out.gain.value=0;out.connect(ac.destination);out.gain.linearRampToValueAtTime(.16,ac.currentTime+1.2);
-  const nb=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate),d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()<.0009?(Math.random()*2-1)*.9:0)+(Math.random()*2-1)*.012;
-  const ns=ac.createBufferSource();ns.buffer=nb;ns.loop=true;const hp=ac.createBiquadFilter();hp.type='highpass';hp.frequency.value=900;ns.connect(hp).connect(out);ns.start();
-  const seed=open*7+3,root=[196,220,174.6,207.7,185,233][seed%6],sc=[1,1.189,1.335,1.498,1.782,2];
-  const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=1500;lp.connect(out);
-  const pad=[1,1.498,2.378].map((m,k)=>{const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=root*m/2;o.detune.value=(k-1)*7;g.gain.value=.22;o.connect(g).connect(lp);o.start();return o});
-  let step=0;const tick=()=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.type='sine';o.frequency.value=root*sc[(step*(2+seed%3)+seed)%sc.length]*(step%8>5?2:1);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.3,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+.9);o.connect(g).connect(lp);o.start(t);o.stop(t+1);step++};
-  tick();timer=setInterval(tick,360+(seed%4)*40);nodes=[out,ns,...pad];
- }catch(e){}
+const realAudio = document.getElementById('realAudio');
+function start() {
+  if (open < 0 || playing) return;
+  const a = ALL[open];
+  playing = true;
+  room.classList.add('is-play');
+
+  if (a && a.audio) {
+    if (realAudio.getAttribute('src') !== a.audio) {
+      realAudio.src = a.audio;
+    }
+    realAudio.play().catch(() => {});
+  }
 }
-function stop(){
- if(!playing)return;playing=false;room.classList.remove('is-play');clearInterval(timer);
- if(ac&&nodes.length){const[out,...src]=nodes;try{out.gain.cancelScheduledValues(ac.currentTime);out.gain.linearRampToValueAtTime(0,ac.currentTime+.25);setTimeout(()=>{src.forEach(s=>{try{s.stop()}catch(e){}});out.disconnect()},320)}catch(e){}}nodes=[];
+function stop() {
+  if (!playing) return;
+  playing = false;
+  room.classList.remove('is-play');
+  if (realAudio) realAudio.pause();
 }
-disc.addEventListener('click',()=>playing?stop():start());
-$('#pp').addEventListener('click',()=>playing?stop():start());
-sleeve.addEventListener('click',close);
-const stepRec=d=>{if(open<0)return;const n=spines.filter(s=>!s.hidden).length;pull((open+d+n)%n)};
-$('#next').addEventListener('click',()=>stepRec(1));$('#prev').addEventListener('click',()=>stepRec(-1));
-$('#mWall').addEventListener('click',close);$('#mShelf').addEventListener('click',()=>{if(open<0)pull(ROWS[focus].i)});
-addEventListener('keydown',e=>{if(e.key==='Escape')close();if(e.key===' '&&open>=0){e.preventDefault();playing?stop():start()}
- if(e.key==='ArrowRight'){open>=0?stepRec(1):(focus=Math.min(ROWS.length-1,focus+1),center())}
- if(e.key==='ArrowLeft'){open>=0?stepRec(-1):(focus=Math.max(0,focus-1),center())}});
+
+// Auto-advance to the next song when a track finishes
+if (realAudio) {
+  realAudio.addEventListener('ended', () => {
+    if (open >= 0) stepRec(1);
+    else stop();
+  });
+}
+
+disc.addEventListener('click', () => playing ? stop() : start());
+$('#pp').addEventListener('click', () => playing ? stop() : start());
+sleeve.addEventListener('click', close);
+
+const stepRec = d => {
+  if (open < 0) return;
+  const n = spines.filter(s => !s.hidden).length;
+  pull((open + d + n) % n);
+};
+
+$('#next').addEventListener('click', () => stepRec(1));
+$('#prev').addEventListener('click', () => stepRec(-1));
+$('#mWall').addEventListener('click', close);
+$('#mShelf').addEventListener('click', () => {
+  if (open < 0) pull(ROWS[focus].i);
+});
+
+addEventListener('keydown', e => {
+  if (e.key === 'Escape') close();
+  if (e.key === ' ' && open >= 0) {
+    e.preventDefault();
+    playing ? stop() : start();
+  }
+  if (e.key === 'ArrowRight') {
+    open >= 0 ? stepRec(1) : (focus = Math.min(ROWS.length - 1, focus + 1), center());
+  }
+  if (e.key === 'ArrowLeft') {
+    open >= 0 ? stepRec(-1) : (focus = Math.max(0, focus - 1), center());
+  }
+});
+
 // ---- clock
-function clock(){const d=new Date();$('#time').textContent=d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});$('#date').textContent=d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})}
-clock();setInterval(clock,15000);
-addEventListener('resize',fit);fit();document.fonts&&document.fonts.ready.then(fit);
-window.__wall={pull,close,start,stop,state:()=>({open,playing,focus})};
+function clock() {
+  const d = new Date();
+  $('#time').textContent = d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+  $('#date').textContent = d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
+}
+clock();
+setInterval(clock, 15000);
+
+addEventListener('resize', fit);
+fit();
+document.fonts && document.fonts.ready.then(fit);
+
+window.__wall = { pull, close, start, stop, state: () => ({ open, playing, focus }) };
 })();
 </script>
 </body>
