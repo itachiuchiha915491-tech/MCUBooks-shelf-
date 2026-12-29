@@ -64,9 +64,9 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .logo { display: grid; justify-items: center; gap: 5px; color: var(--cobalt); }
 .logo span { font: 700 11px/1 var(--sans); letter-spacing: .34em; padding-left: .34em; }
 
-/* phase tabs */
+/* phase tabs (pulled down slightly) */
 .tabs {
-  position: fixed; left: 50%; top: 62px;
+  position: fixed; left: 50%; top: 82px;
   transform: translateX(-50%); display: inline-flex; border: 1px solid var(--ink);
   z-index: 25; background: var(--paper);
 }
@@ -80,9 +80,9 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   background: var(--cobalt); transition: transform .45s var(--ease), width .45s var(--ease);
 }
 
-/* shelf */
+/* shelf (pulled down per Step 1) */
 .shelf {
-  position: fixed; left: 0; right: 0; top: 86px;
+  position: fixed; left: 0; right: 0; top: 148px;
   height: calc(var(--H) + 38px); perspective: 1800px; z-index: 10; touch-action: pan-y;
 }
 .stage { position: absolute; left: 50%; top: 50%; transform-style: preserve-3d; }
@@ -135,9 +135,9 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 }
 .play svg { width: 10px; height: 10px; margin-left: 2px; fill: var(--cobalt); }
 
-/* caption */
+/* caption (pulled down with shelf) */
 .cap {
-  position: fixed; left: 0; right: 0; top: calc(122px + var(--H));
+  position: fixed; left: 0; right: 0; top: calc(186px + var(--H));
   display: grid; justify-items: center; gap: 2px; z-index: 15; pointer-events: none;
 }
 .ln { display: block; overflow: hidden; position: relative; }
@@ -149,177 +149,211 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .cap .y { font: 500 9.5px/1 var(--sans); letter-spacing: .08em; color: var(--muted); }
 
 .arrow {
-  position: fixed; top: calc(124px + var(--H)); width: 38px; height: 38px;
+  position: fixed; top: calc(188px + var(--H)); width: 38px; height: 38px;
   display: grid; place-items: center; z-index: 20;
 }
 .arrow svg { width: 16px; height: 9px; stroke: var(--ink); fill: none; stroke-width: 1.4; }
 .arrow.l { left: 14px; }
 .arrow.r { right: 14px; }
 
-/* ---------- BIG MONITOR + DYNAMIC ISLAND + SONG POSTER + DESK ---------- */
+/* ---------- REALISTIC DUAL-SCREEN DESK SETUP + BLUE AMBIENT LIGHTING ---------- */
 .desk-zone {
-  position: fixed; left: 0; right: 0; bottom: 30px; z-index: 18;
+  position: fixed; left: 0; right: 0; bottom: 26px; z-index: 18;
   display: flex; flex-direction: column; align-items: center;
-  padding: 0 8px;
+  padding: 16px 10px 0;
+  background:
+    repeating-linear-gradient(180deg, rgba(165,205,255,.07) 0px, rgba(165,205,255,.07) 2px, transparent 2px, transparent 9px),
+    radial-gradient(ellipse at 50% 0%, rgba(45,105,220,.42) 0%, rgba(16,32,68,.92) 56%, #070a12 100%);
+  border-radius: 18px 18px 0 0;
+  box-shadow: 0 -14px 40px rgba(12,28,64,.35);
 }
 .studio-wrap {
-  width: min(96vw, 680px);
+  width: min(96vw, 660px);
   display: flex; flex-direction: column; align-items: center;
   position: relative; z-index: 2;
 }
 
-/* Big Monitor showing exact song poster full-screen */
+/* Big Top Monitor showing exact song poster (clean screen, no unwanted names) */
 .monitor-frame {
   width: 100%;
-  background: #0c0d10;
-  border: 3px solid #2a2d35;
-  border-radius: 14px;
-  padding: 8px;
-  box-shadow: 0 20px 44px rgba(0,0,0,.42);
+  background: #0d0f14;
+  border: 2.5px solid #2b303c;
+  border-radius: 10px;
+  padding: 6px;
+  box-shadow: 0 18px 42px rgba(0,0,0,.62), 0 0 28px rgba(56,118,255,.22);
   position: relative;
 }
 .monitor-screen {
   position: relative;
   width: 100%;
-  height: clamp(190px, 29svh, 290px);
-  border-radius: 8px;
+  height: clamp(148px, 21svh, 210px);
+  border-radius: 6px;
   overflow: hidden;
-  background: #14161b;
+  background: #141720;
   display: flex; align-items: center; justify-content: center;
 }
 .mon-bg-blur {
-  position: absolute; inset: -16px;
+  position: absolute; inset: -18px;
   background-size: cover; background-position: center;
-  filter: blur(22px) brightness(.55) saturate(1.25);
-  transform: scale(1.1);
+  filter: blur(24px) brightness(.52) saturate(1.18);
+  transform: scale(1.12);
 }
 .mon-poster {
   position: relative; z-index: 2;
   height: 76%; aspect-ratio: 1 / 1;
-  border-radius: 8px; overflow: hidden;
-  box-shadow: 0 18px 42px rgba(0,0,0,.65);
+  border-radius: 6px; overflow: hidden;
+  box-shadow: 0 16px 38px rgba(0,0,0,.7);
   border: 1px solid rgba(255,255,255,.22);
 }
 .mon-poster img {
   width: 100%; height: 100%; object-fit: cover; display: block;
 }
-.mon-meta {
-  position: absolute; left: 12px; bottom: 10px; z-index: 3;
-  color: #fff; text-shadow: 0 2px 10px rgba(0,0,0,.8);
-}
-.mon-meta .t { font: 700 13px/1.15 var(--sans); }
-.mon-meta .a { font: 400 10.5px/1.2 var(--sans); color: rgba(255,255,255,.8); }
 
-/* Dynamic Island at top center of the monitor */
+/* Interactive Dynamic Island at top center of the monitor */
 .dyn-island {
-  position: absolute; top: 8px; left: 50%; transform: translateX(-50%);
+  position: absolute; top: 7px; left: 50%; transform: translateX(-50%);
   z-index: 8;
-  height: 28px; min-width: 112px; padding: 0 10px;
+  height: 24px; min-width: 100px; padding: 0 9px;
   border-radius: 99px;
-  background: #050507;
+  background: #050608;
   border: 1px solid rgba(255,255,255,.16);
-  display: flex; align-items: center; justify-content: space-between; gap: 8px;
-  color: #fff; font: 600 9.5px/1 var(--sans); letter-spacing: .04em;
-  box-shadow: 0 6px 18px rgba(0,0,0,.55);
+  display: flex; align-items: center; justify-content: space-between; gap: 7px;
+  color: #fff; font: 600 9px/1 var(--sans); letter-spacing: .04em;
+  box-shadow: 0 5px 16px rgba(0,0,0,.6);
   cursor: pointer;
   transition: min-width .35s var(--ease), padding .35s var(--ease), height .35s var(--ease);
 }
 .dyn-island.expanded {
-  min-width: min(82%, 280px);
-  height: 38px;
-  padding: 0 12px;
+  min-width: min(76%, 240px);
+  height: 32px;
+  padding: 0 11px;
 }
 .di-dot {
-  width: 8px; height: 8px; border-radius: 50%;
+  width: 7px; height: 7px; border-radius: 50%;
   background: #232730; box-shadow: inset 0 0 0 2px #0f1116;
   flex-shrink: 0;
 }
 .di-text {
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-  max-width: 130px; opacity: .92;
+  max-width: 118px; opacity: .92;
 }
 .di-play-mini {
-  width: 22px; height: 22px; border-radius: 50%;
+  width: 20px; height: 20px; border-radius: 50%;
   background: rgba(255,255,255,.16); color: #fff;
-  display: grid; place-items: center; font-size: 9px; flex-shrink: 0;
+  display: grid; place-items: center; font-size: 8.5px; flex-shrink: 0;
 }
-
 .eq {
-  display: flex; align-items: flex-end; gap: 2px; height: 14px; flex-shrink: 0;
+  display: flex; align-items: flex-end; gap: 2px; height: 12px; flex-shrink: 0;
 }
 .eq i {
-  display: block; width: 3px; height: 4px; border-radius: 2px;
+  display: block; width: 2.5px; height: 4px; border-radius: 2px;
   background: linear-gradient(to top, #3b82f6, #ff4b4b);
 }
 .eq.playing i:nth-child(1) { animation: eq 0.55s ease-in-out infinite alternate; }
 .eq.playing i:nth-child(2) { animation: eq 0.42s ease-in-out .1s infinite alternate; }
 .eq.playing i:nth-child(3) { animation: eq 0.68s ease-in-out .2s infinite alternate; }
-@keyframes eq { from { height: 4px; } to { height: 14px; } }
+@keyframes eq { from { height: 4px; } to { height: 12px; } }
 
-/* Monitor stand neck */
-.monitor-stand {
-  width: 68px; height: 10px;
-  background: linear-gradient(180deg, #3c3f46 0%, #1c1e22 100%);
-  border-radius: 0 0 4px 4px;
+/* Realistic Laptop resting directly below the monitor with accessories */
+.desk-row {
+  position: relative; width: 100%;
+  display: flex; align-items: flex-end; justify-content: center; gap: 14px;
+  margin-top: -12px; z-index: 4;
 }
-
-/* Compact Laptop Control Bar resting on the wooden desk */
-.control-dock {
-  width: 100%;
-  background: linear-gradient(180deg, #1b1d22 0%, #101115 100%);
-  border: 1px solid #32353d;
+.laptop-unit {
+  width: min(74%, 440px);
+  display: flex; flex-direction: column; align-items: center;
+}
+.laptop-lid {
+  width: 96%;
+  background: linear-gradient(180deg, #1b2230 0%, #0d111a 100%);
+  border: 2px solid #394050;
   border-radius: 8px 8px 2px 2px;
-  padding: 7px 12px;
-  display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 10px;
-  color: #fff;
-  box-shadow: 0 8px 18px rgba(0,0,0,.35);
+  padding: 6px;
+  box-shadow: 0 12px 28px rgba(0,0,0,.65);
 }
-.ctrl-btns { display: flex; align-items: center; gap: 6px; }
+.laptop-ui {
+  background:
+    radial-gradient(circle at 20% 20%, rgba(56,120,255,.35), transparent 55%),
+    linear-gradient(180deg, #13284b 0%, #0b1322 100%);
+  border-radius: 4px;
+  padding: 6px 10px;
+  display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 8px;
+  color: #fff;
+}
+.ctrl-btns { display: flex; align-items: center; gap: 5px; }
 .ctrl-btn {
-  width: 28px; height: 28px; border-radius: 50%;
-  background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.18);
-  color: #fff; display: grid; place-items: center; font-size: 11px;
+  width: 24px; height: 24px; border-radius: 50%;
+  background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.22);
+  color: #fff; display: grid; place-items: center; font-size: 9.5px;
 }
 .ctrl-btn.main {
-  width: 32px; height: 32px; background: #fff; color: #0b0d12; font-weight: 700;
+  width: 28px; height: 28px; background: #fff; color: #0b0d12; font-weight: 700;
 }
 .scr-progress {
-  display: grid; grid-template-columns: 28px 1fr 28px; align-items: center; gap: 6px;
-  font: 500 9px/1 var(--sans); color: rgba(255,255,255,.72);
+  display: grid; grid-template-columns: 26px 1fr 26px; align-items: center; gap: 5px;
+  font: 500 8.5px/1 var(--sans); color: rgba(255,255,255,.78);
 }
 .scr-range {
-  -webkit-appearance: none; appearance: none; width: 100%; height: 4px;
-  border-radius: 99px; background: rgba(255,255,255,.22); outline: none;
+  -webkit-appearance: none; appearance: none; width: 100%; height: 3.5px;
+  border-radius: 99px; background: rgba(255,255,255,.25); outline: none;
 }
 .scr-range::-webkit-slider-thumb {
-  -webkit-appearance: none; width: 11px; height: 11px; border-radius: 50%;
+  -webkit-appearance: none; width: 10px; height: 10px; border-radius: 50%;
   background: #fff; cursor: pointer;
 }
 .vol-wrap {
-  display: flex; align-items: center; gap: 4px; width: 76px; font-size: 10px;
+  display: flex; align-items: center; gap: 4px; width: 62px; font-size: 9.5px;
+}
+.laptop-base {
+  width: 104%; height: 9px;
+  background: linear-gradient(180deg, #b8beca 0%, #6f7685 70%, #3d424d 100%);
+  border-radius: 1px 1px 7px 7px;
+  box-shadow: 0 5px 14px rgba(0,0,0,.6);
 }
 
-/* Realistic Wooden Desk Surface */
-.wood-desk {
-  width: min(99vw, 760px);
-  height: 16px;
-  background:
-    repeating-linear-gradient(90deg, rgba(0,0,0,.04) 0px, rgba(0,0,0,.04) 2px, transparent 2px, transparent 18px),
-    linear-gradient(180deg, #8b5a34 0%, #5c361a 45%, #3a200e 100%);
-  border-radius: 3px;
-  box-shadow: 0 10px 22px rgba(0,0,0,.42), inset 0 1px 0 rgba(255,255,255,.22);
-  border-top: 1px solid #a97449;
+/* Desk props matching reference image (pen cup + mouse) */
+.pen-cup {
+  width: 28px; height: 34px;
+  border-radius: 2px 2px 4px 4px;
+  background: repeating-linear-gradient(90deg, rgba(20,24,32,.9) 0px, rgba(20,24,32,.9) 3px, rgba(80,100,135,.55) 3px, rgba(80,100,135,.55) 5px);
+  border: 1px solid #1b2029;
+  position: relative;
+  margin-bottom: 1px;
+}
+.pen-cup::before {
+  content: ""; position: absolute; left: 6px; top: -12px; width: 4px; height: 14px;
+  background: #3b82f6; transform: rotate(-10deg); border-radius: 2px;
+}
+.pen-cup::after {
+  content: ""; position: absolute; right: 6px; top: -10px; width: 3.5px; height: 12px;
+  background: #e5e7eb; transform: rotate(12deg); border-radius: 2px;
+}
+.desk-mouse {
+  width: 26px; height: 14px;
+  background: linear-gradient(180deg, #a8b2c4 0%, #5a6375 100%);
+  border-radius: 50% 50% 35% 35%;
+  box-shadow: 0 4px 8px rgba(0,0,0,.5);
+  margin-bottom: 2px;
+}
+
+/* Dark Desk Mat & Table Edge */
+.desk-table {
+  width: 100%; height: 14px; margin-top: 2px;
+  background: linear-gradient(180deg, #121620 0%, #07090f 100%);
+  border-top: 1px solid rgba(110,160,255,.28);
+  border-radius: 2px;
 }
 
 .foot {
-  position: fixed; left: 20px; right: 20px; bottom: 8px;
+  position: fixed; left: 20px; right: 20px; bottom: 6px;
   display: flex; justify-content: space-between; align-items: center; z-index: 20;
 }
 .foot a { color: inherit; text-decoration: none; }
 
 /* Install app button */
 .install-btn {
-  display: none; position: fixed; right: 16px; top: 62px; z-index: 35;
+  display: none; position: fixed; right: 16px; top: 82px; z-index: 35;
   height: 26px; padding: 0 10px; border: 1px solid var(--ink);
   background: var(--cobalt); color: #fff; box-shadow: 0 4px 14px rgba(0,0,0,.18);
 }
@@ -351,7 +385,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .cur.btn .ring { transform: scale(.55); }
 .cur.btn .dot { transform: scale(0); }
 
-/* ---------- CRIMSON MIRROR REFLECTION + RED STRATUM LIVE WATER VIDEO ---------- */
+/* ---------- CRIMSON MIRROR REFLECTION + CLEAN RED WATER VIDEO (NO SHADOW BOXES) ---------- */
 .detail {
   position: fixed; inset: 0; z-index: 60;
   background: #1a0202; color: #fff;
@@ -447,41 +481,40 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 .ref-floor-line {
   width: 100%; height: 2px;
-  background: linear-gradient(90deg, transparent 0%, rgba(255,70,70,.85) 50%, transparent 100%);
+  background: linear-gradient(90deg, transparent 0%, rgba(255,70,70,.7) 50%, transparent 100%);
   position: relative; z-index: 6;
 }
 
-/* Marked Reflection Area: Red Live Stratum Water Video + Poster Reflection */
+/* Clean seamless red water reflection (no shadow boxes, no duplicated big text) */
 .ref-mirror-wrap {
   position: relative; width: 100%;
   height: clamp(160px, 28svh, 260px);
   overflow: hidden;
-  background: #2b0202;
+  background: transparent;
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,.85) 55%, rgba(0,0,0,0) 100%);
+  mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,.85) 55%, rgba(0,0,0,0) 100%);
 }
 .red-water-video {
   position: absolute; inset: 0;
   width: 100%; height: 100%;
   object-fit: cover; object-position: center bottom;
-  filter: hue-rotate(140deg) saturate(3.4) contrast(1.2) brightness(.85);
+  filter: hue-rotate(140deg) saturate(3.4) contrast(1.18) brightness(.88);
   z-index: 1;
 }
-.ref-mirror-inner {
-  position: absolute; top: 0; left: 0; right: 0;
-  display: flex; align-items: flex-start; justify-content: center;
+.ref-mirror-poster {
+  position: relative; z-index: 2;
+  width: var(--posterW); aspect-ratio: 2 / 3;
+  margin: 0 auto;
   transform: scaleY(-1);
   transform-origin: center top;
-  opacity: .52;
+  opacity: .38;
   mix-blend-mode: screen;
-  z-index: 2;
   pointer-events: none;
+  -webkit-mask-image: linear-gradient(to top, rgba(0,0,0,.95) 0%, rgba(0,0,0,0) 75%);
+  mask-image: linear-gradient(to top, rgba(0,0,0,.95) 0%, rgba(0,0,0,0) 75%);
 }
-.ref-mirror-inner .ref-block {
-  position: relative;
-  transform: translateY(-100%);
-}
-.ref-mirror-inner .ref-poster {
-  box-shadow: none;
-  border-radius: 0 0 6px 6px;
+.ref-mirror-poster img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
 }
 
 .ref-bottom {
@@ -622,17 +655,18 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   :root { --H: min(44vw, 27svh); }
   .top { height: 52px; padding: 0 14px; }
   .top .lbl { font-size: 9px; }
-  .tabs { top: 52px; }
+  .tabs { top: 68px; }
   .tabs button { padding: 0 7px; font-size: 9px; }
-  .shelf { top: 76px; }
-  .cap { top: calc(114px + var(--H)); }
+  .shelf { top: 122px; }
+  .cap { top: calc(160px + var(--H)); }
   .cap .t { font-size: 19px; }
-  .arrow { top: calc(116px + var(--H)); }
+  .arrow { top: calc(162px + var(--H)); }
   .arrow.l { left: 4px; }
   .arrow.r { right: 4px; }
-  .desk-zone { bottom: 26px; }
-  .vol-wrap { width: 64px; }
-  .foot { left: 14px; right: 14px; bottom: 6px; }
+  .desk-zone { bottom: 22px; }
+  .laptop-unit { width: 78%; }
+  .vol-wrap { width: 54px; }
+  .foot { left: 14px; right: 14px; bottom: 5px; }
   .foot .lbl { font-size: 8.5px; }
 }
 </style>
@@ -674,7 +708,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   <svg viewBox="0 0 18 10"><path d="M0 5h16m0 0l-4-4m4 4l-4 4"/></svg>
 </button>
 
-<!-- Big Monitor with Dynamic Island + Exact Song Poster + Wooden Desk -->
+<!-- Realistic Dual-Screen Laptop Setup with Blue Ambient Lighting & Desk Props -->
 <section class="desk-zone" aria-label="Music monitor desk">
   <div class="studio-wrap">
     <div class="monitor-frame">
@@ -690,41 +724,44 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
           <button class="di-play-mini" id="diPlayMini" type="button" aria-label="Play or pause">▶</button>
         </div>
 
-        <!-- Centered Exact Song Poster -->
+        <!-- Clean centered exact song poster (no unwanted text overlays) -->
         <div class="mon-poster">
-          <img id="monPosterImg" src="spider-man.jpg" alt="Now playing poster">
-        </div>
-
-        <div class="mon-meta">
-          <div class="t" id="songTitle">Avengers Theme</div>
-          <div class="a" id="songArtist">SURYA M Playlist</div>
+          <img id="monPosterImg" src="iron-man.jpg" alt="Now playing poster">
         </div>
       </div>
     </div>
 
-    <div class="monitor-stand"></div>
+    <!-- Realistic Laptop + Pen Cup + Mouse resting on dark desk mat -->
+    <div class="desk-row">
+      <div class="laptop-unit">
+        <div class="laptop-lid">
+          <div class="laptop-ui">
+            <div class="ctrl-btns">
+              <button class="ctrl-btn" id="songPrev" type="button" aria-label="Previous song">⏮</button>
+              <button class="ctrl-btn main" id="songPlay" type="button" aria-label="Play or pause">▶</button>
+              <button class="ctrl-btn" id="songNext" type="button" aria-label="Next song">⏭</button>
+            </div>
 
-    <!-- Real working touch control bar -->
-    <div class="control-dock">
-      <div class="ctrl-btns">
-        <button class="ctrl-btn" id="songPrev" type="button" aria-label="Previous song">⏮</button>
-        <button class="ctrl-btn main" id="songPlay" type="button" aria-label="Play or pause">▶</button>
-        <button class="ctrl-btn" id="songNext" type="button" aria-label="Next song">⏭</button>
+            <div class="scr-progress">
+              <span id="songCur">0:00</span>
+              <input class="scr-range" id="songSeek" type="range" min="0" max="100" value="0" aria-label="Seek">
+              <span id="songDur">0:00</span>
+            </div>
+
+            <div class="vol-wrap">
+              <span>🔊</span>
+              <input class="scr-range" id="songVol" type="range" min="0" max="1" step="0.05" value="0.8" aria-label="Volume">
+            </div>
+          </div>
+        </div>
+        <div class="laptop-base"></div>
       </div>
 
-      <div class="scr-progress">
-        <span id="songCur">0:00</span>
-        <input class="scr-range" id="songSeek" type="range" min="0" max="100" value="0" aria-label="Seek">
-        <span id="songDur">0:00</span>
-      </div>
-
-      <div class="vol-wrap">
-        <span>🔊</span>
-        <input class="scr-range" id="songVol" type="range" min="0" max="1" step="0.05" value="0.8" aria-label="Volume">
-      </div>
+      <div class="pen-cup" aria-hidden="true"></div>
+      <div class="desk-mouse" aria-hidden="true"></div>
     </div>
   </div>
-  <div class="wood-desk"></div>
+  <div class="desk-table"></div>
 </section>
 
 <footer class="foot">
@@ -732,7 +769,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   <span class="lbl"><a href="#">FB</a> / <a href="#">TW</a></span>
 </footer>
 
-<!-- Crimson Mirror Reflection + Exact Red Live Stratum Water Video -->
+<!-- Crimson Mirror Reflection + Clean Red Live Stratum Water Video (no shadow boxes) -->
 <div class="detail" id="detail" role="dialog" aria-modal="true" aria-label="File detail">
   <section class="ref-hero">
     <div class="ref-top">
@@ -754,16 +791,11 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
         <div class="ref-floor-line"></div>
 
-        <!-- Marked reflection area: Red live flowing Stratum water video -->
+        <!-- Clean seamless red water reflection -->
         <div class="ref-mirror-wrap" aria-label="Live red flowing water reflection">
           <video class="red-water-video" src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260928_024808_abbfad57-4496-4906-9abc-49f0d153d287.mp4" autoplay loop muted playsinline></video>
-          <div class="ref-mirror-inner">
-            <div class="ref-block">
-              <div class="ref-bigtitle" id="dTMirror">SPIDER-MAN</div>
-              <div class="ref-poster">
-                <img id="dPosterMirror" src="" alt="">
-              </div>
-            </div>
+          <div class="ref-mirror-poster">
+            <img id="dPosterMirror" src="" alt="">
           </div>
         </div>
       </div>
@@ -1076,7 +1108,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   }
   requestAnimationFrame(frame);
 
-  /* ---------- Big Monitor + Dynamic Island Audio Player ---------- */
+  /* ---------- Dual-Screen Monitor + Dynamic Island Audio Player ---------- */
   const audio = new Audio();
   let songIdx = 0, isPlaying = false;
   const eqBars = $('eqBars'), songPlay = $('songPlay'), diPlayMini = $('diPlayMini');
@@ -1093,8 +1125,6 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   function loadSong(i) {
     songIdx = (i + SONGS.length) % SONGS.length;
     const tr = SONGS[songIdx];
-    $('songTitle').textContent = tr.title;
-    $('songArtist').textContent = tr.src ? tr.artist : `${tr.artist} · Add MP3 in SONGS[]`;
     diText.textContent = tr.title;
     if (tr.cover) {
       monPosterImg.src = tr.cover;
@@ -1209,7 +1239,6 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
     const f = FILMS[active];
     detail.style.setProperty('--book-accent', f.color || '#c40e0b');
     $('dT').textContent = f.t;
-    $('dTMirror').textContent = f.t;
     $('dSub').textContent = f.sub || f.phase;
     $('dYearTop').textContent = f.y || '2026';
     $('dP').textContent = f.p || `${f.t} archive file.`;
