@@ -12,6 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
 <style>
 :root {
   --paper: #EDEBE6;
@@ -204,7 +205,6 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   visibility: hidden; overflow-y: auto; overflow-x: hidden;
   -webkit-overflow-scrolling: touch;
   scroll-behavior: smooth;
-  scroll-snap-type: y proximity;
 }
 .detail.show { visibility: visible; }
 
@@ -212,11 +212,10 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   position: relative;
   min-height: 100svh;
   display: flex; flex-direction: column; justify-content: space-between;
-  padding: 20px 18px 26px;
+  padding: 18px 16px 24px;
   overflow: hidden;
   background:
     radial-gradient(circle at 50% 42%, var(--book-accent, #c40e0b) 0%, #5c0404 58%, #140101 100%);
-  scroll-snap-align: start;
 }
 
 .ref-top {
@@ -227,7 +226,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   display: inline-flex; align-items: center; height: 28px; padding: 0 12px;
   border: 1px solid rgba(255,255,255,.55); color: #fff;
   font: 600 10px/1 var(--sans); letter-spacing: .12em; text-transform: uppercase;
-  background: rgba(0,0,0,.35); backdrop-filter: blur(8px);
+  background: rgba(0,0,0,.35);
 }
 .ref-brand {
   font: 700 11px/1 var(--sans); letter-spacing: .34em; color: #fff;
@@ -236,45 +235,48 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   font: 600 10px/1 var(--sans); letter-spacing: .14em; color: rgba(255,255,255,.85);
 }
 
-/* Main composition with glossy floor reflection */
+/* Main responsive reflection stage */
 .ref-stage {
   position: relative; flex: 1;
   display: flex; flex-direction: column;
   align-items: center; justify-content: center;
-  padding: 16px 0 8px;
+  padding: 12px 0 4px;
   will-change: transform, opacity;
 }
 
 .ref-vertical {
-  position: absolute; left: 4px; top: 38%;
+  position: absolute; left: 2px; top: 32%;
   writing-mode: vertical-rl;
-  font: 700 11px/1 var(--sans); letter-spacing: .28em;
-  text-transform: uppercase; color: rgba(255,255,255,.88);
-  z-index: 6;
-  display: flex; align-items: center; gap: 10px;
+  font: 700 10.5px/1 var(--sans); letter-spacing: .28em;
+  text-transform: uppercase; color: rgba(255,255,255,.9);
+  z-index: 8;
+  display: flex; align-items: center; gap: 8px;
 }
 .ref-vertical::after {
-  content: ""; width: 12px; height: 12px; border-radius: 50%;
-  background: rgba(255,255,255,.9);
-  display: block;
+  content: ""; width: 10px; height: 10px; border-radius: 50%;
+  background: rgba(255,255,255,.92); display: block;
 }
 
-.ref-main-layer {
+/* Top (Real) + Bottom (Mirror) locked together cleanly */
+.ref-composition {
   position: relative; width: 100%;
-  display: flex; align-items: center; justify-content: center;
-  min-height: 44svh;
-  z-index: 3;
+  display: flex; flex-direction: column; align-items: center;
+  --posterW: min(64vw, 310px, 34svh);
+}
+
+.ref-block {
+  position: relative; width: 100%;
+  display: flex; align-items: flex-end; justify-content: center;
+  padding-bottom: 0;
 }
 
 .ref-bigtitle {
-  position: absolute; inset: 0;
-  display: flex; align-items: flex-end; justify-content: center;
-  font: 400 clamp(76px, 28vw, 240px)/.82 var(--display);
+  position: absolute; left: 0; right: 0; bottom: 0;
+  font: 400 clamp(78px, 27vw, 240px)/.82 var(--display);
   text-transform: uppercase; letter-spacing: .01em;
   color: rgba(255,255,255,.96);
   text-align: center;
   line-height: .82;
-  padding-bottom: 6px;
   z-index: 1;
   user-select: none;
   pointer-events: none;
@@ -283,10 +285,11 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 .ref-poster {
   position: relative; z-index: 2;
-  width: min(52vw, 245px); aspect-ratio: 2 / 3;
-  border-radius: 6px; overflow: hidden;
-  box-shadow: 0 24px 60px rgba(0,0,0,.72);
-  border: 1px solid rgba(255,255,255,.22);
+  width: var(--posterW); aspect-ratio: 2 / 3;
+  border-radius: 6px 6px 0 0; overflow: hidden;
+  box-shadow: 0 18px 46px rgba(0,0,0,.68);
+  border: 1px solid rgba(255,255,255,.2);
+  border-bottom: 0;
 }
 .ref-poster img {
   width: 100%; height: 100%; object-fit: cover; display: block;
@@ -294,44 +297,34 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 /* Glossy horizon line */
 .ref-floor-line {
-  width: 100%; height: 1px;
-  background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,.45) 50%, transparent 100%);
+  width: 100%; height: 1.5px;
+  background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,.55) 50%, transparent 100%);
   position: relative; z-index: 5;
 }
 
-/* Mirror reflection of giant title + poster */
-.ref-mirror {
-  position: relative; width: 100%; height: 22svh;
+/* Fixed Mirror Reflection — flips cleanly BELOW the horizon line */
+.ref-mirror-wrap {
+  position: relative; width: 100%;
+  height: clamp(110px, 22svh, 210px);
   overflow: hidden; pointer-events: none;
-  display: flex; align-items: flex-start; justify-content: center;
-  z-index: 2;
-  -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,.55) 0%, rgba(0,0,0,0) 88%);
-  mask-image: linear-gradient(to bottom, rgba(0,0,0,.55) 0%, rgba(0,0,0,0) 88%);
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,.62) 0%, rgba(0,0,0,.18) 55%, rgba(0,0,0,0) 96%);
+  mask-image: linear-gradient(to bottom, rgba(0,0,0,.62) 0%, rgba(0,0,0,.18) 55%, rgba(0,0,0,0) 96%);
 }
 .ref-mirror-inner {
-  position: relative; width: 100%;
-  display: flex; align-items: flex-end; justify-content: center;
+  position: absolute; top: 0; left: 0; right: 0;
+  display: flex; align-items: flex-start; justify-content: center;
   transform: scaleY(-1);
   transform-origin: center top;
-  filter: blur(1.2px);
-  opacity: .55;
+  opacity: .72;
 }
-.ref-mirror-title {
-  position: absolute; top: 0; left: 0; right: 0;
-  font: 400 clamp(76px, 28vw, 240px)/.82 var(--display);
-  text-transform: uppercase; letter-spacing: .01em;
-  color: rgba(255,255,255,.92);
-  text-align: center;
-  line-height: .82;
-  word-break: break-word;
+/* Push flipped block down by its own height so top edge sits at y=0 */
+.ref-mirror-inner .ref-block {
+  position: relative;
+  transform: translateY(-100%);
 }
-.ref-mirror-poster {
-  position: relative; z-index: 2;
-  width: min(52vw, 245px); aspect-ratio: 2 / 3;
-  border-radius: 6px; overflow: hidden;
-}
-.ref-mirror-poster img {
-  width: 100%; height: 100%; object-fit: cover; display: block;
+.ref-mirror-inner .ref-poster {
+  box-shadow: none;
+  border-radius: 0 0 6px 6px;
 }
 
 .ref-bottom {
@@ -351,48 +344,47 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   width: 38px; height: 4px; border-radius: 99px; background: rgba(255,255,255,.85);
 }
 
-/* Smooth entrance animations */
+/* Smooth GPU-only entrance animations */
 .detail.show .ref-bigtitle {
-  animation: refTitleIn .75s var(--ease) both;
+  animation: refTitleIn .7s var(--ease) both;
 }
 .detail.show .ref-poster {
-  animation: refPosterIn .85s cubic-bezier(.16,1,.3,1) .08s both;
+  animation: refPosterIn .8s cubic-bezier(.16,1,.3,1) .06s both;
 }
 .detail.show .ref-vertical,
 .detail.show .ref-desc {
-  animation: fadeUp .65s var(--ease) .18s both;
+  animation: fadeUp .6s var(--ease) .14s both;
 }
 .detail.show .ref-swipe {
   animation: swipeBounce 2s ease-in-out infinite;
 }
 
 @keyframes refTitleIn {
-  from { opacity: 0; transform: translateY(32px) scale(.92); }
-  to { opacity: .96; transform: translateY(0) scale(1); }
+  from { opacity: 0; transform: translate3d(0, 28px, 0) scale(.94); }
+  to { opacity: .96; transform: translate3d(0, 0, 0) scale(1); }
 }
 @keyframes refPosterIn {
-  from { opacity: 0; transform: translateY(48px) scale(.88); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
+  from { opacity: 0; transform: translate3d(0, 40px, 0) scale(.9); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
 }
 @keyframes fadeUp {
-  from { opacity: 0; transform: translateY(14px); }
-  to { opacity: 1; transform: translateY(0); }
+  from { opacity: 0; transform: translate3d(0, 12px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
 }
 @keyframes swipeBounce {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-6px); }
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -6px, 0); }
 }
 
-/* Same-page swipe-up PDF sheet (No download button, fast inline reader) */
+/* Same-page inline PDF sheet (renders actual pages directly with PDF.js) */
 .cine-pdf-sheet {
   position: relative;
   min-height: 100svh;
   background: #ffffff; color: #111111;
   border-radius: 28px 28px 0 0;
-  padding: 18px 14px 20px;
-  display: flex; flex-direction: column; gap: 12px;
+  padding: 18px 14px 32px;
+  display: flex; flex-direction: column; gap: 14px;
   box-shadow: 0 -24px 60px rgba(0,0,0,.6);
-  scroll-snap-align: start;
   will-change: transform;
 }
 .pdf-handle {
@@ -400,8 +392,10 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   background: rgba(0,0,0,.18); margin: 0 auto 2px;
 }
 .pdf-head {
+  position: sticky; top: 0; z-index: 10;
+  background: rgba(255,255,255,.96);
   display: flex; justify-content: space-between; align-items: flex-end; gap: 10px;
-  border-bottom: 1px solid rgba(0,0,0,.12); padding-bottom: 10px;
+  border-bottom: 1px solid rgba(0,0,0,.12); padding: 6px 0 10px;
 }
 .pdf-head-title {
   font: 400 clamp(26px, 7vw, 44px)/.95 var(--display);
@@ -418,21 +412,25 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   background: #111; color: #fff; white-space: nowrap;
 }
 
-.pdf-frame-wrap {
-  flex: 1; min-height: 78svh; width: 100%;
-  border: 1px solid rgba(0,0,0,.12); border-radius: 12px;
-  overflow: hidden; background: #f5f4f0; position: relative;
+.pdf-pages {
+  display: flex; flex-direction: column; align-items: center; gap: 14px;
+  width: 100%; min-height: 70svh;
+}
+.pdf-pages canvas {
+  width: 100% !important; height: auto !important;
+  border-radius: 8px;
+  box-shadow: 0 6px 22px rgba(0,0,0,.12);
+  background: #f5f4f0;
+  display: block;
+}
+.pdf-loading {
+  padding: 60px 20px; text-align: center;
+  font: 600 11px/1.4 var(--sans); letter-spacing: .12em;
+  text-transform: uppercase; color: var(--muted);
 }
 .pdf-frame {
-  width: 100%; height: 100%; min-height: 78svh; border: 0; display: block;
+  width: 100%; min-height: 78svh; border: 0; border-radius: 10px; display: none;
 }
-.pdf-fallback {
-  display: none; position: absolute; inset: 0; z-index: 2;
-  background: #f7f6f2; color: #111; padding: 28px;
-  flex-direction: column; align-items: center; justify-content: center;
-  text-align: center; gap: 12px;
-}
-.pdf-fallback.show { display: flex; }
 
 /* admin modal */
 .adm-modal {
@@ -519,9 +517,9 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   <span class="lbl"><a href="#">FB</a> / <a href="#">TW</a></span>
 </footer>
 
-<!-- Crimson Mirror Reflection Detail View + Same-Page Inline PDF Reader -->
+<!-- Crimson Mirror Reflection Detail View + Same-Page PDF.js Reader -->
 <div class="detail" id="detail" role="dialog" aria-modal="true" aria-label="File detail">
-  <section class="ref-hero" id="refHero">
+  <section class="ref-hero">
     <div class="ref-top">
       <button class="ref-close" id="close">Close</button>
       <div class="ref-brand">SURYA M</div>
@@ -531,20 +529,27 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
     <div class="ref-stage" id="refStage">
       <div class="ref-vertical" id="dSub">HEROES</div>
 
-      <div class="ref-main-layer">
-        <div class="ref-bigtitle" id="dT">SPIDER-MAN</div>
-        <div class="ref-poster">
-          <img id="dPoster" src="" alt="">
+      <div class="ref-composition">
+        <!-- Real poster + giant title -->
+        <div class="ref-block">
+          <div class="ref-bigtitle" id="dT">SPIDER-MAN</div>
+          <div class="ref-poster">
+            <img id="dPoster" src="" alt="">
+          </div>
         </div>
-      </div>
 
-      <div class="ref-floor-line"></div>
+        <!-- Glossy horizon line -->
+        <div class="ref-floor-line"></div>
 
-      <div class="ref-mirror" aria-hidden="true">
-        <div class="ref-mirror-inner">
-          <div class="ref-mirror-title" id="dTMirror">SPIDER-MAN</div>
-          <div class="ref-mirror-poster">
-            <img id="dPosterMirror" src="" alt="">
+        <!-- Real flipped reflection directly underneath -->
+        <div class="ref-mirror-wrap" aria-hidden="true">
+          <div class="ref-mirror-inner">
+            <div class="ref-block">
+              <div class="ref-bigtitle" id="dTMirror">SPIDER-MAN</div>
+              <div class="ref-poster">
+                <img id="dPosterMirror" src="" alt="">
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -568,13 +573,11 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
       </div>
       <button class="pdf-btn" id="pdfBackTop" type="button">Back to Top</button>
     </div>
-    <div class="pdf-frame-wrap">
-      <iframe class="pdf-frame" id="pdfFrame" title="PDF Reader" loading="eager"></iframe>
-      <div class="pdf-fallback" id="pdfFallback">
-        <strong class="lbl" style="font-size:12px">PDF Not Added Yet</strong>
-        <span style="font-size:13px;color:var(--muted);max-width:260px">Upload this file in the Admin panel to read it here.</span>
-      </div>
-    </div>
+
+    <!-- Pages render directly here as crisp scrollable canvases -->
+    <div class="pdf-pages" id="pdfPages"></div>
+    <!-- Used only for Google Drive preview links -->
+    <iframe class="pdf-frame" id="pdfFrame" title="PDF Reader"></iframe>
   </section>
 </div>
 
@@ -854,27 +857,71 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   }
   requestAnimationFrame(frame);
 
-  /* ---------- Crimson Mirror Reflection Detail View + Smooth Scroll Parallax ---------- */
+  /* ---------- Smooth 60fps Scroll Parallax + Same-Page PDF.js Reader ---------- */
   const detail = $('detail'), refStage = $('refStage'), pdfSheet = $('pdfSheet');
-  const pdfFrame = $('pdfFrame'), pdfFallback = $('pdfFallback');
+  const pdfPages = $('pdfPages'), pdfFrame = $('pdfFrame');
 
+  let scrollTick = false;
   detail.addEventListener('scroll', () => {
-    if (reduce) return;
-    const vh = detail.clientHeight || window.innerHeight;
-    const p = Math.min(1, Math.max(0, detail.scrollTop / vh));
-    refStage.style.transform = `translate3d(0, ${(p * 56).toFixed(1)}px, 0) scale(${(1 - p * 0.08).toFixed(3)})`;
-    refStage.style.opacity = (1 - p * 0.85).toFixed(3);
+    if (reduce || scrollTick) return;
+    scrollTick = true;
+    requestAnimationFrame(() => {
+      const vh = detail.clientHeight || window.innerHeight;
+      const p = Math.min(1, Math.max(0, detail.scrollTop / vh));
+      refStage.style.transform = `translate3d(0, ${(p * 48).toFixed(1)}px, 0) scale(${(1 - p * 0.06).toFixed(3)})`;
+      refStage.style.opacity = (1 - p * 0.9).toFixed(3);
+      scrollTick = false;
+    });
   }, { passive: true });
 
-  function formatFastPdfUrl(url) {
-    if (!url || url === '#') return '';
-    const driveMatch = url.match(/drive\.google\.com\/file\/d\/([^/]+)/);
-    if (driveMatch) return `https://drive.google.com/file/d/${driveMatch[1]}/preview`;
-    const fullUrl = new URL(url, location.href).href;
-    if (/\.pdf(\?|$)/i.test(fullUrl)) {
-      return `${fullUrl}#toolbar=0&navpanes=0&view=FitH`;
+  let renderToken = 0;
+  async function renderPdfInline(rawPdf) {
+    const myToken = ++renderToken;
+    pdfPages.innerHTML = '';
+    pdfFrame.style.display = 'none';
+    pdfFrame.src = '';
+
+    if (!rawPdf || rawPdf === '#') {
+      pdfPages.innerHTML = '<div class="pdf-loading">PDF not added yet. Upload it in the Admin panel.</div>';
+      return;
     }
-    return fullUrl;
+
+    // Google Drive links use /preview
+    const driveMatch = rawPdf.match(/drive\.google\.com\/file\/d\/([^/]+)/);
+    if (driveMatch) {
+      pdfPages.style.display = 'none';
+      pdfFrame.style.display = 'block';
+      pdfFrame.src = `https://drive.google.com/file/d/${driveMatch[1]}/preview`;
+      return;
+    }
+
+    pdfPages.style.display = 'flex';
+    pdfPages.innerHTML = '<div class="pdf-loading">Loading pages...</div>';
+
+    if (!window.pdfjsLib) {
+      pdfPages.innerHTML = '<div class="pdf-loading">Reader is initializing, please reopen in a second.</div>';
+      return;
+    }
+
+    pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    try {
+      const pdf = await pdfjsLib.getDocument(rawPdf).promise;
+      if (myToken !== renderToken) return;
+      pdfPages.innerHTML = '';
+      for (let num = 1; num <= pdf.numPages; num++) {
+        if (myToken !== renderToken) return;
+        const page = await pdf.getPage(num);
+        const viewport = page.getViewport({ scale: 1.5 });
+        const canvas = document.createElement('canvas');
+        canvas.width = viewport.width;
+        canvas.height = viewport.height;
+        pdfPages.appendChild(canvas);
+        await page.render({ canvasContext: canvas.getContext('2d'), viewport }).promise;
+      }
+    } catch (err) {
+      if (myToken !== renderToken) return;
+      pdfPages.innerHTML = '<div class="pdf-loading">This PDF has not been uploaded to GitHub yet.</div>';
+    }
   }
 
   function openDetail() {
@@ -892,30 +939,29 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
     $('dPosterMirror').src = f.poster;
     $('pdfTitle').textContent = `${f.t} PDF`;
 
-    const rawPdf = f.pdf || '#';
-    const hasPdf = rawPdf && rawPdf !== '#';
-    pdfFallback.classList.toggle('show', !hasPdf);
-    pdfFrame.src = hasPdf ? formatFastPdfUrl(rawPdf) : '';
-
     detail.scrollTop = 0;
     refStage.style.transform = '';
     refStage.style.opacity = '1';
     detail.classList.add('show');
     detail.animate(
-      [{ opacity: 0, transform: 'translateY(32px)' }, { opacity: 1, transform: 'translateY(0)' }],
-      { duration: reduce ? 1 : 400, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'both' }
+      [{ opacity: 0, transform: 'translate3d(0, 28px, 0)' }, { opacity: 1, transform: 'translate3d(0, 0, 0)' }],
+      { duration: reduce ? 1 : 380, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'both' }
     );
+
+    renderPdfInline(f.pdf || '#');
   }
 
   function closeDetail() {
     if (!isOpen) return;
+    renderToken++;
     const a = detail.animate(
-      [{ opacity: 1, transform: 'translateY(0)' }, { opacity: 0, transform: 'translateY(24px)' }],
-      { duration: reduce ? 1 : 300, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'both' }
+      [{ opacity: 1, transform: 'translate3d(0, 0, 0)' }, { opacity: 0, transform: 'translate3d(0, 20px, 0)' }],
+      { duration: reduce ? 1 : 280, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'both' }
     );
     a.onfinish = () => {
       detail.classList.remove('show');
       detail.getAnimations().forEach(x => x.cancel());
+      pdfPages.innerHTML = '';
       pdfFrame.src = '';
       isOpen = false;
     };
