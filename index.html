@@ -306,7 +306,7 @@ function swap(el, html, dir) {
 const tabs = [...document.querySelectorAll('#tabs button')], ind = $('ind');
 function setActive(i, dir) {
   if (i === active) return; active = i; const f = FILMS[i];
-  swap($('capT'), f.t, dir); swap($('capS'), `${f.ro} / ${f.jp}`, dir); swap($('capY'), f.y, dir);
+  swap($('capS'), '', dir);swap($('capS'), `${f.ro} / ${f.jp}`, dir); swap($('capY'), f.y, dir);
   const tb = tabs.find(b => b.dataset.dec === String(Math.floor(f.y / 10) * 10));
   tabs.forEach(b => b.classList.toggle('on', b === tb));
   ind.style.width = tb.offsetWidth + 'px'; ind.style.transform = `translateX(${tb.offsetLeft}px)`;
@@ -407,7 +407,8 @@ function clipFrom(r) {
 function openDetail() {
   if (isOpen) return; isOpen = true; T = Math.round(T);
   const f = FILMS[active];
-  $('dT').textContent = f.t; $('dS').textContent = `${f.ro} / ${f.jp}`;
+    $('dT').textContent = f.t; $('dS').textContent = '';
+  
   $('dM').textContent = `${f.y} / ${f.g} / ${f.m} min`; $('dP').textContent = f.p;
   { const [sh, x, y, w, h] = CROP['cover-' + f.id], [u, W, H] = SHEET[sh], kx = 474 / w, ky = 900 / h;
     pimg.setAttribute('href', u); pimg.setAttribute('x', -x * kx); pimg.setAttribute('y', -y * ky);
