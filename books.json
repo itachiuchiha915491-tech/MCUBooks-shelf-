@@ -75,5 +75,16 @@
     "poster": "captain-marvel.jpg",
     "pdf": "captain-marvel.pdf",
     "p": "Complete Captain Marvel archive file (2.74 MB)."
+  },
+  {
+    "id": "warmach",
+    "t": "War Machine",
+    "sub": "JAMES RHODES",
+    "y": 2010,
+    "phase": "AVENGERS",
+    "color": "#4f5357",
+    "poster": "war-machine.jpg",
+    "pdf": "war-machine.pdf",
+    "p": "Complete War Machine archive file (1.75 MB)."
   }
 ]
