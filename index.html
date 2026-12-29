@@ -340,11 +340,12 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
     <label class="lbl">Admin Token (GitHub PAT)</label>
     <input id="admToken" type="password" placeholder="ghp_xxxxxxxxxxxx">
 
-    <label class="lbl">Book Title</label>
-    <input id="admTitle" type="text" placeholder="e.g. Spider-Man">
+    <label class="lbl">Book Title (auto-fills remaining fields)</label>
+    <input id="admTitle" type="text" list="bookSuggestions" placeholder="e.g. Scarlet Witch">
+    <datalist id="bookSuggestions"></datalist>
 
     <label class="lbl">Character / Subtitle</label>
-    <input id="admSub" type="text" placeholder="e.g. PETER PARKER">
+    <input id="admSub" type="text" placeholder="e.g. WANDA MAXIMOFF">
 
     <div class="adm-row">
       <div>
@@ -373,7 +374,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
       <span>Skip cover upload (use existing cover)</span>
     </label>
     <input id="admCover" type="file" accept="image/*" style="font-size:12px">
-    <input id="admCoverName" type="text" placeholder="Existing cover filename (e.g. spider-man.jpg)">
+    <input id="admCoverName" type="text" placeholder="Existing cover filename (e.g. scarlet-witch.jpg)">
 
     <label class="lbl">PDF File (under 25 MB) — or paste Drive link</label>
     <input id="admPdf" type="file" accept="application/pdf" style="font-size:12px">
@@ -667,10 +668,39 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   $('close').onclick = closeDetail;
   detail.addEventListener('pointermove', () => cur.classList.remove('open', 'spine'));
 
-  /* ---------- Admin Upload (pushes directly to GitHub) ---------- */
+  /* ---------- Admin Upload + Smart Auto-Fill ---------- */
   const REPO = 'itachiuchiha915491-tech/MCUBooks-shelf-';
   const adminModal = $('adminModal'), admStatus = $('admStatus');
+  const admTitle = $('admTitle'), admSub = $('admSub'), admYear = $('admYear');
+  const admColor = $('admColor'), admPhase = $('admPhase'), admDesc = $('admDesc');
   const admSkipCover = $('admSkipCover'), admCover = $('admCover'), admCoverName = $('admCoverName');
+  const bookSuggestions = $('bookSuggestions');
+
+  const normKey = str => (str || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+
+  function refreshSuggestions() {
+    bookSuggestions.innerHTML = FILMS.map(f => `<option value="${f.t}"></option>`).join('');
+  }
+  refreshSuggestions();
+
+  function autoFillFromTitle() {
+    const q = normKey(admTitle.value);
+    if (!q) return;
+    const match = FILMS.find(f => normKey(f.t) === q || normKey(f.id) === q);
+    if (match) {
+      admSub.value = match.sub || '';
+      admYear.value = match.y || 2026;
+      admColor.value = match.color || '#1f3fb0';
+      admPhase.value = match.phase || 'AVENGERS';
+      admDesc.value = match.p || '';
+      admSkipCover.checked = true;
+      admCover.disabled = true;
+      admCoverName.value = (match.poster || '').toLowerCase();
+      setStatus(`Auto-filled details for ${match.t}. Just choose the PDF and publish!`, false);
+    }
+  }
+  admTitle.addEventListener('input', autoFillFromTitle);
+  admTitle.addEventListener('change', autoFillFromTitle);
 
   function setStatus(msg, isErr) {
     admStatus.textContent = msg;
@@ -683,6 +713,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
   $('adminBtn').onclick = () => {
     $('admToken').value = localStorage.getItem('mcu_adm_tok') || '';
+    refreshSuggestions();
     setStatus('', false);
     adminModal.style.display = 'flex';
   };
@@ -729,10 +760,10 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
   $('admPublish').onclick = async () => {
     const token = $('admToken').value.trim();
-    const title = $('admTitle').value.trim();
+    const title = admTitle.value.trim();
     const skipCover = admSkipCover.checked;
     const coverFile = admCover.files[0];
-    const existingCoverInput = admCoverName.value.trim();
+    const existingCoverInput = admCoverName.value.trim().toLowerCase();
     const pdfFile = $('admPdf').files[0];
     const pdfUrl = $('admPdfUrl').value.trim();
 
@@ -747,6 +778,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
     localStorage.setItem('mcu_adm_tok', token);
     const slug = title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    const match = FILMS.find(f => normKey(f.t) === normKey(title) || f.id === slug);
+    const finalId = match ? match.id : slug;
 
     try {
       let coverName = existingCoverInput;
@@ -756,11 +789,10 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
         coverName = `${slug}.${ext}`;
         await ghPut(coverName, await toBase64(coverFile), `Add/update cover ${coverName}`, token);
       } else if (!coverName) {
-        const match = FILMS.find(f => f.id === slug || f.t.toLowerCase() === title.toLowerCase());
         coverName = match ? match.poster : `${slug}.jpg`;
       }
 
-      let finalPdf = pdfUrl || '#';
+      let finalPdf = pdfUrl || (match ? match.pdf : '#');
       if (pdfFile) {
         setStatus('Uploading PDF file...', false);
         const pdfName = `${slug}.pdf`;
@@ -780,23 +812,23 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
       }
 
       const entry = {
-        id: slug,
-        t: title,
-        sub: ($('admSub').value || '').toUpperCase(),
-        y: Number($('admYear').value) || 2026,
-        phase: $('admPhase').value,
-        color: $('admColor').value,
+        id: finalId,
+        t: match ? match.t : title,
+        sub: (admSub.value || '').toUpperCase(),
+        y: Number(admYear.value) || 2026,
+        phase: admPhase.value,
+        color: admColor.value,
         poster: coverName,
         pdf: finalPdf,
-        p: $('admDesc').value.trim() || `${title} archive file.`
+        p: admDesc.value.trim() || `${title} archive file.`
       };
 
-      const idx = existing.findIndex(b => b.id === slug);
+      const idx = existing.findIndex(b => b.id === finalId);
       if (idx >= 0) existing[idx] = entry;
       else existing.push(entry);
 
       const jsonB64 = btoa(unescape(encodeURIComponent(JSON.stringify(existing, null, 2))));
-      await ghPut('books.json', jsonB64, `Update book ${title}`, token, sha);
+      await ghPut('books.json', jsonB64, `Update book ${entry.t}`, token, sha);
 
       setStatus('Published! Refresh in ~1 minute after GitHub Pages rebuilds.', false);
     } catch (err) {
@@ -815,6 +847,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
           else FILMS.push(item);
         });
         buildShelf();
+        refreshSuggestions();
       }
     })
     .catch(() => {});
