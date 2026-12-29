@@ -20,5 +20,16 @@
     "poster": "thor.jpg",
     "pdf": "thor.pdf",
     "p": "Thor archive file."
+  },
+  {
+    "id": "vision",
+    "t": "Vision",
+    "sub": "",
+    "y": 2026,
+    "phase": "AVENGERS",
+    "color": "#1f3fb0",
+    "poster": "vision.jpg",
+    "pdf": "vision.pdf",
+    "p": "Vision archive file."
   }
 ]
