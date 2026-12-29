@@ -42,5 +42,16 @@
     "poster": "scarlet-witch.jpg",
     "pdf": "scarlet-witch.pdf",
     "p": "Scarlet Witch archive file."
+  },
+  {
+    "id": "spidey",
+    "t": "Spider-Man",
+    "sub": "PETER PARKER",
+    "y": 2016,
+    "phase": "HEROES",
+    "color": "#b22222",
+    "poster": "spider-man.jpg",
+    "pdf": "spiderman.pdf",
+    "p": "Complete Spider-Man archive file (4.45 MB)."
   }
 ]
