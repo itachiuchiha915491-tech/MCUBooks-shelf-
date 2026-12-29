@@ -25,7 +25,7 @@
   --serif: "Newsreader", Georgia, serif;
   --display: "Anton", Impact, sans-serif;
   --ease: cubic-bezier(.2,.8,.2,1);
-  --H: min(46vh, 31vw);
+  --H: min(38vh, 27vw);
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { height: 100%; }
@@ -56,7 +56,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 /* top bar */
 .top {
-  position: fixed; left: 0; right: 0; top: 0; height: 84px; padding: 0 32px;
+  position: fixed; left: 0; right: 0; top: 0; height: 68px; padding: 0 28px;
   display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; z-index: 30;
 }
 .top > .box:first-child { justify-self: start; color: inherit; text-decoration: none; }
@@ -66,7 +66,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 /* phase tabs */
 .tabs {
-  position: fixed; left: 50%; top: calc(50% - var(--H)/2 - 86px);
+  position: fixed; left: 50%; top: 72px;
   transform: translateX(-50%); display: inline-flex; border: 1px solid var(--ink);
   z-index: 25; background: var(--paper);
 }
@@ -80,10 +80,10 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   background: var(--cobalt); transition: transform .45s var(--ease), width .45s var(--ease);
 }
 
-/* shelf */
+/* shelf (shifted slightly up to make room for the big desk & laptop) */
 .shelf {
-  position: fixed; left: 0; right: 0; top: calc(50% - var(--H)/2 - 40px);
-  height: calc(var(--H) + 80px); perspective: 1800px; z-index: 10; touch-action: pan-y;
+  position: fixed; left: 0; right: 0; top: 96px;
+  height: calc(var(--H) + 54px); perspective: 1800px; z-index: 10; touch-action: pan-y;
 }
 .stage { position: absolute; left: 50%; top: 50%; transform-style: preserve-3d; }
 .tape { position: absolute; left: 0; top: 0; transform-style: preserve-3d; will-change: transform; }
@@ -103,15 +103,15 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   transform: translateZ(calc(var(--d)/2));
   background: var(--accent, #1f3d6b);
   display: flex; flex-direction: column; align-items: center; justify-content: space-between;
-  padding: 14px 4px; color: #fff;
+  padding: 12px 4px; color: #fff;
 }
 .sp-badge, .cv-vhs {
   border: 1px solid rgba(255,255,255,.78);
-  font: 700 10px/1 var(--sans); padding: 3px 5px; letter-spacing: .08em;
+  font: 700 9px/1 var(--sans); padding: 2px 4px; letter-spacing: .08em;
 }
 .sp-title {
   writing-mode: vertical-rl;
-  font: 400 18px/1 var(--serif); letter-spacing: .04em; white-space: nowrap;
+  font: 400 15px/1 var(--serif); letter-spacing: .04em; white-space: nowrap;
 }
 .face.cv {
   width: var(--d); left: calc(var(--d)/-2);
@@ -120,57 +120,186 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   display: flex; flex-direction: column; color: #fff;
 }
 .cv-head {
-  padding: 12px 14px; font: 600 10px/1 var(--sans);
+  padding: 10px 12px; font: 600 9px/1 var(--sans);
   letter-spacing: .12em; text-transform: uppercase;
 }
 .cv-img {
   flex: 1; width: 100%; object-fit: cover; display: block; background: #141414;
 }
-.cv-foot { padding: 10px 14px; display: flex; align-items: center; }
+.cv-foot { padding: 8px 12px; display: flex; align-items: center; }
 
 .play {
-  position: fixed; z-index: 12; width: 42px; height: 42px; margin: -21px 0 0 -21px;
+  position: fixed; z-index: 12; width: 38px; height: 38px; margin: -19px 0 0 -19px;
   border-radius: 50%; background: var(--sheet); border: 1px solid var(--ink);
   display: grid; place-items: center; box-shadow: 0 8px 20px rgba(0,0,0,.15);
 }
-.play svg { width: 12px; height: 12px; margin-left: 2px; fill: var(--cobalt); }
+.play svg { width: 11px; height: 11px; margin-left: 2px; fill: var(--cobalt); }
 
 /* caption */
 .cap {
-  position: fixed; left: 0; right: 0; top: calc(50% + var(--H)/2 + 30px);
-  display: grid; justify-items: center; gap: 6px; z-index: 15; pointer-events: none;
+  position: fixed; left: 0; right: 0; top: calc(150px + var(--H));
+  display: grid; justify-items: center; gap: 3px; z-index: 15; pointer-events: none;
 }
 .ln { display: block; overflow: hidden; position: relative; }
 .ln > span { display: block; }
 .ln > span + span { position: absolute; left: 0; right: 0; top: 0; }
 .cap .ln { width: min(92vw, 760px); text-align: center; }
-.cap .t { font: 400 31px/1.12 var(--serif); letter-spacing: -.01em; }
-.cap .s { color: var(--cobalt); font-weight: 600; }
-.cap .y { font: 500 11px/1 var(--sans); letter-spacing: .08em; color: var(--muted); }
+.cap .t { font: 400 24px/1.1 var(--serif); letter-spacing: -.01em; }
+.cap .s { color: var(--cobalt); font-weight: 600; font-size: 9.5px; }
+.cap .y { font: 500 10px/1 var(--sans); letter-spacing: .08em; color: var(--muted); }
 
 .arrow {
-  position: fixed; top: calc(50% + var(--H)/2 + 40px); width: 44px; height: 44px;
+  position: fixed; top: calc(156px + var(--H)); width: 40px; height: 40px;
   display: grid; place-items: center; z-index: 20;
 }
-.arrow svg { width: 18px; height: 10px; stroke: var(--ink); fill: none; stroke-width: 1.4; }
-.arrow.l { left: 20px; }
-.arrow.r { right: 20px; }
+.arrow svg { width: 16px; height: 9px; stroke: var(--ink); fill: none; stroke-width: 1.4; }
+.arrow.l { left: 16px; }
+.arrow.r { right: 16px; }
+
+/* ---------- REALISTIC DESK + BIG TOUCHSCREEN LAPTOP / SCREENX MONITOR ---------- */
+.desk-zone {
+  position: fixed; left: 0; right: 0; bottom: 38px; z-index: 18;
+  display: flex; flex-direction: column; align-items: center;
+  pointer-events: auto;
+}
+.laptop-wrap {
+  width: min(94vw, 560px);
+  display: flex; flex-direction: column; align-items: center;
+  position: relative; z-index: 2;
+}
+/* Monitor / Laptop Lid */
+.laptop-lid {
+  width: 100%;
+  background: linear-gradient(180deg, #1b1d21 0%, #0d0e11 100%);
+  border: 2px solid #2e3138;
+  border-radius: 12px 12px 4px 4px;
+  padding: 8px 8px 10px;
+  box-shadow: 0 18px 38px rgba(0,0,0,.38);
+  position: relative;
+}
+.laptop-cam {
+  width: 5px; height: 5px; border-radius: 50%;
+  background: #2c3e50; margin: 0 auto 6px;
+  box-shadow: 0 0 0 1px rgba(255,255,255,.15);
+}
+/* Working ScreenX Music Player UI */
+.laptop-screen {
+  background:
+    radial-gradient(circle at 20% 20%, rgba(31,63,176,.55), transparent 55%),
+    radial-gradient(circle at 85% 80%, rgba(184,12,9,.48), transparent 55%),
+    #0b0d12;
+  border-radius: 6px;
+  padding: 12px 14px;
+  color: #fff;
+  display: grid; gap: 10px;
+  border: 1px solid rgba(255,255,255,.12);
+}
+.scr-top {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+}
+.scr-info { min-width: 0; flex: 1; }
+.scr-kicker {
+  font: 700 8.5px/1 var(--sans); letter-spacing: .16em;
+  text-transform: uppercase; color: #7fa0ff; margin-bottom: 4px;
+}
+.scr-title {
+  font: 600 14px/1.15 var(--sans); white-space: nowrap;
+  overflow: hidden; text-overflow: ellipsis;
+}
+.scr-artist {
+  font: 400 11px/1.2 var(--sans); color: rgba(255,255,255,.68);
+  margin-top: 2px;
+}
+.eq {
+  display: flex; align-items: flex-end; gap: 3px; height: 24px; padding-bottom: 2px;
+}
+.eq i {
+  display: block; width: 4px; height: 6px; border-radius: 2px;
+  background: linear-gradient(to top, #1f3fb0, #ff4b4b);
+  transition: height .15s ease;
+}
+.eq.playing i:nth-child(1) { animation: eq 0.6s ease-in-out infinite alternate; }
+.eq.playing i:nth-child(2) { animation: eq 0.45s ease-in-out .1s infinite alternate; }
+.eq.playing i:nth-child(3) { animation: eq 0.7s ease-in-out .2s infinite alternate; }
+.eq.playing i:nth-child(4) { animation: eq 0.5s ease-in-out .05s infinite alternate; }
+@keyframes eq { from { height: 5px; } to { height: 23px; } }
+
+.scr-progress {
+  display: grid; grid-template-columns: 32px 1fr 32px; align-items: center; gap: 8px;
+  font: 500 9.5px/1 var(--sans); color: rgba(255,255,255,.72);
+}
+.scr-range {
+  -webkit-appearance: none; appearance: none; width: 100%; height: 4px;
+  border-radius: 99px; background: rgba(255,255,255,.22); outline: none;
+}
+.scr-range::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 12px; height: 12px; border-radius: 50%;
+  background: #fff; box-shadow: 0 1px 6px rgba(0,0,0,.5); cursor: pointer;
+}
+
+.scr-controls {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+}
+.ctrl-btns {
+  display: flex; align-items: center; gap: 10px;
+}
+.ctrl-btn {
+  width: 34px; height: 34px; border-radius: 50%;
+  background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.2);
+  color: #fff; display: grid; place-items: center; font-size: 12px;
+  transition: transform .15s var(--ease), background .2s;
+}
+.ctrl-btn:active { transform: scale(.9); }
+.ctrl-btn.main {
+  width: 40px; height: 40px; background: #fff; color: #0b0d12;
+  font-size: 14px; font-weight: 700;
+}
+.vol-wrap {
+  display: flex; align-items: center; gap: 6px; width: 105px;
+  color: rgba(255,255,255,.75); font-size: 11px;
+}
+
+/* Laptop Aluminum Base */
+.laptop-base {
+  width: 108%;
+  height: 14px;
+  background: linear-gradient(180deg, #d7d8dc 0%, #8f939b 65%, #5c6066 100%);
+  border-radius: 2px 2px 10px 10px;
+  box-shadow: 0 6px 14px rgba(0,0,0,.35);
+  position: relative;
+}
+.laptop-notch {
+  position: absolute; left: 50%; top: 0; transform: translateX(-50%);
+  width: 68px; height: 5px; background: #5a5e66;
+  border-radius: 0 0 6px 6px;
+}
+
+/* Realistic Wooden Desk Surface */
+.wood-desk {
+  width: min(98vw, 660px);
+  height: 22px;
+  margin-top: -2px;
+  background:
+    repeating-linear-gradient(90deg, rgba(0,0,0,.04) 0px, rgba(0,0,0,.04) 2px, transparent 2px, transparent 18px),
+    linear-gradient(180deg, #8b5a34 0%, #5c361a 45%, #3a200e 100%);
+  border-radius: 4px 4px 2px 2px;
+  box-shadow: 0 12px 26px rgba(0,0,0,.42), inset 0 1px 0 rgba(255,255,255,.22);
+  border-top: 1px solid #a97449;
+}
 
 .foot {
-  position: fixed; left: 32px; right: 32px; bottom: 26px;
+  position: fixed; left: 24px; right: 24px; bottom: 12px;
   display: flex; justify-content: space-between; align-items: center; z-index: 20;
 }
 .foot a { color: inherit; text-decoration: none; }
 
 /* Install app button */
 .install-btn {
-  display: none; position: fixed; right: 18px; bottom: 56px; z-index: 35;
-  height: 36px; padding: 0 14px; border: 1px solid var(--ink);
-  background: var(--cobalt); color: #fff; box-shadow: 0 8px 24px rgba(0,0,0,.22);
-  transition: transform .25s var(--ease);
+  display: none; position: fixed; right: 16px; top: 72px; z-index: 35;
+  height: 28px; padding: 0 10px; border: 1px solid var(--ink);
+  background: var(--cobalt); color: #fff; box-shadow: 0 4px 14px rgba(0,0,0,.18);
 }
-.install-btn.show { display: inline-flex; align-items: center; gap: 6px; }
-.install-btn:active { transform: scale(.96); }
+.install-btn.show { display: inline-flex; align-items: center; gap: 5px; }
 
 /* cursor */
 .cur {
@@ -198,7 +327,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .cur.btn .ring { transform: scale(.55); }
 .cur.btn .dot { transform: scale(0); }
 
-/* ---------- CRIMSON MIRROR REFLECTION DETAIL VIEW ---------- */
+/* ---------- CRIMSON MIRROR REFLECTION + LIVE BLOOD/WATER POOL ---------- */
 .detail {
   position: fixed; inset: 0; z-index: 60;
   background: #1a0202; color: #fff;
@@ -235,7 +364,6 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   font: 600 10px/1 var(--sans); letter-spacing: .14em; color: rgba(255,255,255,.85);
 }
 
-/* Main responsive reflection stage */
 .ref-stage {
   position: relative; flex: 1;
   display: flex; flex-direction: column;
@@ -257,7 +385,6 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   background: rgba(255,255,255,.92); display: block;
 }
 
-/* Top (Real) + Bottom (Mirror) locked together cleanly */
 .ref-composition {
   position: relative; width: 100%;
   display: flex; flex-direction: column; align-items: center;
@@ -267,7 +394,6 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .ref-block {
   position: relative; width: 100%;
   display: flex; align-items: flex-end; justify-content: center;
-  padding-bottom: 0;
 }
 
 .ref-bigtitle {
@@ -295,29 +421,28 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   width: 100%; height: 100%; object-fit: cover; display: block;
 }
 
-/* Glossy horizon line */
 .ref-floor-line {
-  width: 100%; height: 1.5px;
-  background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,.55) 50%, transparent 100%);
-  position: relative; z-index: 5;
+  width: 100%; height: 2px;
+  background: linear-gradient(90deg, transparent 0%, rgba(255,80,80,.75) 50%, transparent 100%);
+  position: relative; z-index: 6;
 }
 
-/* Fixed Mirror Reflection — flips cleanly BELOW the horizon line */
+/* Interactive live blood/water liquid pool with real reflection underneath */
 .ref-mirror-wrap {
   position: relative; width: 100%;
-  height: clamp(110px, 22svh, 210px);
-  overflow: hidden; pointer-events: none;
-  -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,.62) 0%, rgba(0,0,0,.18) 55%, rgba(0,0,0,0) 96%);
-  mask-image: linear-gradient(to bottom, rgba(0,0,0,.62) 0%, rgba(0,0,0,.18) 55%, rgba(0,0,0,0) 96%);
+  height: clamp(140px, 25svh, 230px);
+  overflow: hidden;
+  cursor: pointer;
+  touch-action: none;
 }
 .ref-mirror-inner {
   position: absolute; top: 0; left: 0; right: 0;
   display: flex; align-items: flex-start; justify-content: center;
   transform: scaleY(-1);
   transform-origin: center top;
-  opacity: .72;
+  opacity: .68;
+  pointer-events: none;
 }
-/* Push flipped block down by its own height so top edge sits at y=0 */
 .ref-mirror-inner .ref-block {
   position: relative;
   transform: translateY(-100%);
@@ -325,6 +450,15 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .ref-mirror-inner .ref-poster {
   box-shadow: none;
   border-radius: 0 0 6px 6px;
+}
+
+/* Live interactive crimson liquid canvas overlaid right on the pool */
+.blood-canvas {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  z-index: 4;
+  mix-blend-mode: screen;
+  opacity: .9;
 }
 
 .ref-bottom {
@@ -462,16 +596,21 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .adm-status.err { color: #b00020; }
 
 @media (max-width: 767px) {
-  :root { --H: min(60vw, 40svh); }
-  .top { height: 64px; padding: 0 16px; }
+  :root { --H: min(50vw, 31svh); }
+  .top { height: 56px; padding: 0 14px; }
   .top .lbl { font-size: 9px; }
-  .tabs { top: calc(50% - var(--H)/2 - 70px); }
+  .tabs { top: 58px; }
   .tabs button { padding: 0 7px; font-size: 9px; }
-  .cap .t { font-size: 24px; }
-  .arrow.l { left: 6px; }
-  .arrow.r { right: 6px; }
-  .foot { left: 16px; right: 16px; bottom: 18px; }
-  .foot .lbl { font-size: 9px; }
+  .shelf { top: 82px; }
+  .cap { top: calc(134px + var(--H)); }
+  .cap .t { font-size: 21px; }
+  .arrow { top: calc(138px + var(--H)); }
+  .arrow.l { left: 4px; }
+  .arrow.r { right: 4px; }
+  .desk-zone { bottom: 30px; }
+  .vol-wrap { width: 78px; }
+  .foot { left: 14px; right: 14px; bottom: 8px; }
+  .foot .lbl { font-size: 8.5px; }
 }
 </style>
 </head>
@@ -512,12 +651,51 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   <svg viewBox="0 0 18 10"><path d="M0 5h16m0 0l-4-4m4 4l-4 4"/></svg>
 </button>
 
+<!-- Realistic Wooden Desk & Big Working Touchscreen Laptop / ScreenX Monitor -->
+<section class="desk-zone" aria-label="Music player desk">
+  <div class="laptop-wrap">
+    <div class="laptop-lid">
+      <div class="laptop-cam"></div>
+      <div class="laptop-screen">
+        <div class="scr-top">
+          <div class="scr-info">
+            <div class="scr-kicker">ScreenX Archive Audio</div>
+            <div class="scr-title" id="songTitle">Avengers Theme</div>
+            <div class="scr-artist" id="songArtist">SURYA M Playlist</div>
+          </div>
+          <div class="eq" id="eqBars"><i></i><i></i><i></i><i></i></div>
+        </div>
+
+        <div class="scr-progress">
+          <span id="songCur">0:00</span>
+          <input class="scr-range" id="songSeek" type="range" min="0" max="100" value="0" aria-label="Seek">
+          <span id="songDur">0:00</span>
+        </div>
+
+        <div class="scr-controls">
+          <div class="ctrl-btns">
+            <button class="ctrl-btn" id="songPrev" type="button" aria-label="Previous song">⏮</button>
+            <button class="ctrl-btn main" id="songPlay" type="button" aria-label="Play or pause">▶</button>
+            <button class="ctrl-btn" id="songNext" type="button" aria-label="Next song">⏭</button>
+          </div>
+          <div class="vol-wrap">
+            <span>🔊</span>
+            <input class="scr-range" id="songVol" type="range" min="0" max="1" step="0.05" value="0.8" aria-label="Volume">
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="laptop-base"><div class="laptop-notch"></div></div>
+  </div>
+  <div class="wood-desk"></div>
+</section>
+
 <footer class="foot">
   <span class="lbl">© SURYA M. All rights reserved.</span>
   <span class="lbl"><a href="#">FB</a> / <a href="#">TW</a></span>
 </footer>
 
-<!-- Crimson Mirror Reflection Detail View + Same-Page PDF.js Reader -->
+<!-- Crimson Mirror Reflection + Live Interactive Blood/Water Pool -->
 <div class="detail" id="detail" role="dialog" aria-modal="true" aria-label="File detail">
   <section class="ref-hero">
     <div class="ref-top">
@@ -530,7 +708,6 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
       <div class="ref-vertical" id="dSub">HEROES</div>
 
       <div class="ref-composition">
-        <!-- Real poster + giant title -->
         <div class="ref-block">
           <div class="ref-bigtitle" id="dT">SPIDER-MAN</div>
           <div class="ref-poster">
@@ -538,11 +715,10 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
           </div>
         </div>
 
-        <!-- Glossy horizon line -->
         <div class="ref-floor-line"></div>
 
-        <!-- Real flipped reflection directly underneath -->
-        <div class="ref-mirror-wrap" aria-hidden="true">
+        <!-- Tap/drag anywhere on this liquid pool for live crimson ripples -->
+        <div class="ref-mirror-wrap" id="bloodPool" aria-label="Interactive crimson water pool">
           <div class="ref-mirror-inner">
             <div class="ref-block">
               <div class="ref-bigtitle" id="dTMirror">SPIDER-MAN</div>
@@ -551,6 +727,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
               </div>
             </div>
           </div>
+          <canvas class="blood-canvas" id="bloodCanvas"></canvas>
         </div>
       </div>
     </div>
@@ -574,9 +751,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
       <button class="pdf-btn" id="pdfBackTop" type="button">Back to Top</button>
     </div>
 
-    <!-- Pages render directly here as crisp scrollable canvases -->
     <div class="pdf-pages" id="pdfPages"></div>
-    <!-- Used only for Google Drive preview links -->
     <iframe class="pdf-frame" id="pdfFrame" title="PDF Reader"></iframe>
   </section>
 </div>
@@ -664,6 +839,12 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
     { id:'sw3',       t:'Secret Wars 3',  sub:'EVENT FILE',       y:2015, phase:'SECRET WARS', color:'#2e4038', poster:'secret-wars-3.jpg',  pdf:'pdfs/Secret_Wars_3.pdf',     p:'Secret Wars archive (52.34 MB).' }
   ];
 
+  /* Add your own MP3 songs here (put MP3s in your GitHub repo like songs/track1.mp3) */
+  const SONGS = [
+    { title: 'Avengers Archive Theme', artist: 'SURYA M', src: '' },
+    { title: 'Secret Wars Suite',      artist: 'SURYA M', src: '' }
+  ];
+
   const COPIES = 3, START = 0;
   let N = FILMS.length, TOT = N * COPIES;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -703,7 +884,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
     const probe = document.createElement('div');
     probe.style.cssText = 'position:absolute;height:var(--H);visibility:hidden';
     document.body.appendChild(probe);
-    H = probe.getBoundingClientRect().height || Math.min(innerHeight * .46, innerWidth * .31);
+    H = probe.getBoundingClientRect().height || Math.min(innerHeight * .38, innerWidth * .27);
     probe.remove();
     ws = H * 142 / 840; d = H * 474 / 900; gap = H * .03; W = innerWidth;
     stage.style.setProperty('--ws', ws + 'px');
@@ -804,7 +985,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
       T = T0 - dx / (ws * 1.4);
     }
     const t = e.target;
-    cur.classList.toggle('btn', !!(t.closest('button,a')) && !t.closest('.tape'));
+    cur.classList.toggle('btn', !!(t.closest('button,a,input')) && !t.closest('.tape'));
   });
 
   /* main loop */
@@ -857,6 +1038,117 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   }
   requestAnimationFrame(frame);
 
+  /* ---------- Interactive Laptop / ScreenX Audio Player ---------- */
+  const audio = new Audio();
+  let songIdx = 0, isPlaying = false;
+  const eqBars = $('eqBars'), songPlay = $('songPlay'), songSeek = $('songSeek');
+  const songCur = $('songCur'), songDur = $('songDur'), songVol = $('songVol');
+  const fmtTime = sec => {
+    if (!isFinite(sec)) return '0:00';
+    const m = Math.floor(sec / 60), s = Math.floor(sec % 60);
+    return `${m}:${s < 10 ? '0' : ''}${s}`;
+  };
+  function loadSong(i) {
+    songIdx = (i + SONGS.length) % SONGS.length;
+    const tr = SONGS[songIdx];
+    $('songTitle').textContent = tr.title;
+    $('songArtist').textContent = tr.src ? tr.artist : `${tr.artist} · Add MP3 in SONGS[]`;
+    audio.src = tr.src || '';
+    songSeek.value = 0; songCur.textContent = '0:00'; songDur.textContent = '0:00';
+    if (isPlaying && tr.src) audio.play().catch(() => {});
+  }
+  loadSong(0);
+  audio.volume = Number(songVol.value);
+  songVol.addEventListener('input', () => { audio.volume = Number(songVol.value); });
+  songPlay.addEventListener('click', () => {
+    isPlaying = !isPlaying;
+    songPlay.textContent = isPlaying ? '⏸' : '▶';
+    eqBars.classList.toggle('playing', isPlaying);
+    if (audio.src) {
+      if (isPlaying) audio.play().catch(() => {});
+      else audio.pause();
+    }
+  });
+  $('songPrev').addEventListener('click', () => loadSong(songIdx - 1));
+  $('songNext').addEventListener('click', () => loadSong(songIdx + 1));
+  audio.addEventListener('timeupdate', () => {
+    if (!audio.duration) return;
+    songSeek.value = (audio.currentTime / audio.duration) * 100;
+    songCur.textContent = fmtTime(audio.currentTime);
+    songDur.textContent = fmtTime(audio.duration);
+  });
+  songSeek.addEventListener('input', () => {
+    if (audio.duration) audio.currentTime = (Number(songSeek.value) / 100) * audio.duration;
+  });
+  audio.addEventListener('ended', () => loadSong(songIdx + 1));
+
+  /* ---------- Live Interactive Crimson Liquid / Blood Pool ---------- */
+  const bloodPool = $('bloodPool'), bloodCanvas = $('bloodCanvas');
+  const bCtx = bloodCanvas.getContext('2d');
+  let ripples = [], poolActive = false, flowT = 0;
+
+  function resizePool() {
+    const r = bloodPool.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    bloodCanvas.width = r.width;
+    bloodCanvas.height = r.height;
+  }
+  addEventListener('resize', resizePool);
+
+  function addRipple(clientX, clientY, strength = 1) {
+    const r = bloodPool.getBoundingClientRect();
+    const x = clientX - r.left, y = clientY - r.top;
+    ripples.push({ x, y, rad: 4, max: Math.max(r.width * 0.45, 140) * strength, a: 0.9 * strength });
+  }
+  bloodPool.addEventListener('pointerdown', e => {
+    addRipple(e.clientX, e.clientY, 1.15);
+    addRipple(e.clientX + 6, e.clientY - 4, 0.75);
+  });
+  bloodPool.addEventListener('pointermove', e => {
+    if (e.buttons || e.pointerType === 'touch') {
+      if (Math.random() < 0.35) addRipple(e.clientX, e.clientY, 0.65);
+    }
+  });
+
+  function drawPool() {
+    if (!poolActive) return;
+    const w = bloodCanvas.width, h = bloodCanvas.height;
+    bCtx.clearRect(0, 0, w, h);
+    flowT += 0.028;
+
+    // Live flowing crimson liquid waves
+    for (let layer = 0; layer < 3; layer++) {
+      bCtx.beginPath();
+      const baseY = 14 + layer * (h * 0.24);
+      bCtx.moveTo(0, h);
+      for (let x = 0; x <= w; x += 18) {
+        const y = baseY + Math.sin(x * 0.018 + flowT * (1.1 + layer * 0.35) + layer) * (6 + layer * 2.5);
+        bCtx.lineTo(x, y);
+      }
+      bCtx.lineTo(w, h);
+      bCtx.closePath();
+      const grad = bCtx.createLinearGradient(0, baseY, 0, h);
+      grad.addColorStop(0, `rgba(255, 52, 52, ${(0.24 - layer * 0.06).toFixed(2)})`);
+      grad.addColorStop(1, 'rgba(90, 0, 0, 0)');
+      bCtx.fillStyle = grad;
+      bCtx.fill();
+    }
+
+    // Expanding interactive water/blood ripples from user taps
+    for (let i = ripples.length - 1; i >= 0; i--) {
+      const rp = ripples[i];
+      rp.rad += 3.2;
+      rp.a *= 0.962;
+      if (rp.a < 0.03 || rp.rad > rp.max) { ripples.splice(i, 1); continue; }
+      bCtx.beginPath();
+      bCtx.ellipse(rp.x, rp.y, rp.rad, rp.rad * 0.34, 0, 0, Math.PI * 2);
+      bCtx.strokeStyle = `rgba(255, 110, 110, ${rp.a.toFixed(3)})`;
+      bCtx.lineWidth = 2.2;
+      bCtx.stroke();
+    }
+    requestAnimationFrame(drawPool);
+  }
+
   /* ---------- Smooth 60fps Scroll Parallax + Same-Page PDF.js Reader ---------- */
   const detail = $('detail'), refStage = $('refStage'), pdfSheet = $('pdfSheet');
   const pdfPages = $('pdfPages'), pdfFrame = $('pdfFrame');
@@ -886,7 +1178,6 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
       return;
     }
 
-    // Google Drive links use /preview
     const driveMatch = rawPdf.match(/drive\.google\.com\/file\/d\/([^/]+)/);
     if (driveMatch) {
       pdfPages.style.display = 'none';
@@ -948,12 +1239,17 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
       { duration: reduce ? 1 : 380, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'both' }
     );
 
+    resizePool();
+    poolActive = true;
+    requestAnimationFrame(drawPool);
     renderPdfInline(f.pdf || '#');
   }
 
   function closeDetail() {
     if (!isOpen) return;
     renderToken++;
+    poolActive = false;
+    ripples = [];
     const a = detail.animate(
       [{ opacity: 1, transform: 'translate3d(0, 0, 0)' }, { opacity: 0, transform: 'translate3d(0, 20px, 0)' }],
       { duration: reduce ? 1 : 280, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'both' }
