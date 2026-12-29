@@ -51,8 +51,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   position: fixed; left: 0; right: 0; top: 0; height: 84px; padding: 0 32px;
   display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; z-index: 30;
 }
-.top .career { justify-self: end; color: var(--muted); }
-.top > .box { justify-self: start; color: inherit; text-decoration: none; }
+.top > .box:first-child { justify-self: start; color: inherit; text-decoration: none; }
+.top > .box:last-child { justify-self: end; color: inherit; }
 .logo { display: grid; justify-items: center; gap: 5px; color: var(--cobalt); }
 .logo span { font: 700 11px/1 var(--sans); letter-spacing: .34em; padding-left: .34em; }
 
@@ -213,7 +213,6 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   :root { --H: min(60vw, 40svh); }
   .top { height: 64px; padding: 0 16px; }
   .top .lbl { font-size: 9px; }
-  .top .career { display: none; }
   .tabs { top: calc(50% - var(--H)/2 - 70px); }
   .tabs button { padding: 0 7px; font-size: 9px; }
   .cap .t { font-size: 24px; }
@@ -239,7 +238,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 <header class="top">
   <a class="box lbl" href="#" aria-label="Back">Back</a>
   <div class="logo" aria-label="SURYA M"><span>SURYA M</span></div>
-  <div class="career lbl">Avengers Archive</div>
+  <button class="box lbl" id="adminBtn">Admin</button>
 </header>
 
 <nav class="tabs lbl" id="tabs" aria-label="Phases">
@@ -301,6 +300,56 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   </div>
 </div>
 
+<!-- Admin Upload Modal (only works with your private GitHub Token) -->
+<div id="adminModal" style="display:none;position:fixed;inset:0;z-index:90;background:rgba(20,20,20,.65);align-items:center;justify-content:center;padding:16px">
+  <div style="background:var(--sheet);color:var(--ink);width:min(440px,100%);max-height:92vh;overflow-y:auto;padding:24px;border:1px solid var(--ink);display:grid;gap:12px;font-family:var(--sans)">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <strong class="lbl" style="font-size:12px">Admin Upload Panel</strong>
+      <button class="box lbl" id="adminClose">Close</button>
+    </div>
+
+    <label class="lbl">Admin Token (GitHub PAT)</label>
+    <input id="admToken" type="password" placeholder="ghp_xxxxxxxxxxxx" style="padding:9px;border:1px solid var(--ink);background:#fff">
+
+    <label class="lbl">Book Title</label>
+    <input id="admTitle" type="text" placeholder="e.g. Doctor Strange" style="padding:9px;border:1px solid var(--ink);background:#fff">
+
+    <label class="lbl">Character / Subtitle</label>
+    <input id="admSub" type="text" placeholder="e.g. STEPHEN STRANGE" style="padding:9px;border:1px solid var(--ink);background:#fff">
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+      <div>
+        <label class="lbl">Year</label>
+        <input id="admYear" type="number" value="2026" style="width:100%;padding:9px;border:1px solid var(--ink);background:#fff">
+      </div>
+      <div>
+        <label class="lbl">Spine Color</label>
+        <input id="admColor" type="color" value="#1f3fb0" style="width:100%;height:38px;border:1px solid var(--ink);background:#fff">
+      </div>
+    </div>
+
+    <label class="lbl">Category / Phase</label>
+    <select id="admPhase" style="padding:9px;border:1px solid var(--ink);background:#fff">
+      <option value="AVENGERS">AVENGERS</option>
+      <option value="HEROES">HEROES</option>
+      <option value="SECRET WARS">SECRET WARS</option>
+    </select>
+
+    <label class="lbl">Description</label>
+    <textarea id="admDesc" rows="2" placeholder="Short description..." style="padding:9px;border:1px solid var(--ink);background:#fff"></textarea>
+
+    <label class="lbl">Cover Image (.jpg / .png)</label>
+    <input id="admCover" type="file" accept="image/*" style="font-size:12px">
+
+    <label class="lbl">PDF File (under 25 MB) — or paste Drive link below</label>
+    <input id="admPdf" type="file" accept="application/pdf" style="font-size:12px">
+    <input id="admPdfUrl" type="url" placeholder="Optional: Google Drive PDF link" style="padding:9px;border:1px solid var(--ink);background:#fff">
+
+    <button id="admPublish" class="lbl" style="padding:12px;background:var(--cobalt);color:#fff;border:1px solid var(--ink)">Upload &amp; Publish</button>
+    <div id="admStatus" style="font-size:12px;color:var(--cobalt)"></div>
+  </div>
+</div>
+
 <div class="cur" id="cur">
   <span class="ring"></span>
   <span class="dot"></span>
@@ -309,8 +358,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 <script>
 (() => {
-  // Replace each poster ('images/...') and pdf ('pdfs/...' or Google Drive link) with your real files
-    const FILMS = [
+  const FILMS = [
     { id:'ironman',   t:'Iron Man',       sub:'TONY STARK',       y:2008, phase:'AVENGERS',    color:'#8a1c1c', poster:'iron-man.jpg',       pdf:'pdfs/Iron_Man_Complete.pdf', p:'Complete Iron Man archive file (4.47 MB).' },
     { id:'hulk',      t:'Hulk',           sub:'BRUCE BANNER',     y:2008, phase:'AVENGERS',    color:'#436436', poster:'hulk.jpg',           pdf:'pdfs/Hulk_Bruce_Banner.pdf', p:'Complete Hulk / Bruce Banner archive file (2.92 MB).' },
     { id:'warmach',   t:'War Machine',    sub:'JAMES RHODES',     y:2010, phase:'AVENGERS',    color:'#4f5357', poster:'war-machine.jpg',    pdf:'pdfs/War_Machine.pdf',       p:'Complete War Machine archive file (1.75 MB).' },
@@ -327,33 +375,38 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
     { id:'sw3',       t:'Secret Wars 3',  sub:'EVENT FILE',       y:2015, phase:'SECRET WARS', color:'#2e4038', poster:'secret-wars-3.jpg',  pdf:'pdfs/Secret_Wars_3.pdf',     p:'Secret Wars archive (52.34 MB).' }
   ];
 
-
-  const N = FILMS.length, COPIES = 3, START = 0;
+  const COPIES = 3, START = 0;
+  let N = FILMS.length, TOT = N * COPIES;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const $ = id => document.getElementById(id);
   const stage = $('stage'), shelf = $('shelf'), play = $('play'), cur = $('cur');
 
-  /* build tapes (3 copies for seamless loop) */
-  const tapes = [];
-  for (let c = 0; c < COPIES; c++) FILMS.forEach((f, i) => {
-    const el = document.createElement('div');
-    el.className = 'tape';
-    el.style.setProperty('--accent', f.color);
-    el.innerHTML =
-      `<div class="face sp"><span class="sp-badge">A</span><span class="sp-title">${f.t}</span><span class="cv-vhs">PDF</span></div>` +
-      `<div class="face cv"><div class="cv-head">AN AVENGERS FILE</div><img class="cv-img" src="${f.poster}" alt="${f.t}"><div class="cv-foot"><span class="cv-vhs">PDF</span></div></div>`;
-    const v = c * N + i;
-    el.addEventListener('pointerenter', () => { hover = v; });
-    el.addEventListener('pointerleave', () => { if (hover === v) hover = -1; });
-    el.addEventListener('click', () => {
-      if (dragMoved) return;
-      const r = rel(v, s);
-      if (Math.abs(r) < .3) openDetail();
-      else go(Math.round(T + r));
+  let tapes = [];
+  function buildShelf() {
+    stage.innerHTML = '';
+    tapes = [];
+    N = FILMS.length;
+    TOT = N * COPIES;
+    for (let c = 0; c < COPIES; c++) FILMS.forEach((f, i) => {
+      const el = document.createElement('div');
+      el.className = 'tape';
+      el.style.setProperty('--accent', f.color);
+      el.innerHTML =
+        `<div class="face sp"><span class="sp-badge">A</span><span class="sp-title">${f.t}</span><span class="cv-vhs">PDF</span></div>` +
+        `<div class="face cv"><div class="cv-head">AN AVENGERS FILE</div><img class="cv-img" src="${f.poster}" alt="${f.t}"><div class="cv-foot"><span class="cv-vhs">PDF</span></div></div>`;
+      const v = c * N + i;
+      el.addEventListener('pointerenter', () => { hover = v; });
+      el.addEventListener('pointerleave', () => { if (hover === v) hover = -1; });
+      el.addEventListener('click', () => {
+        if (dragMoved) return;
+        const r = rel(v, s);
+        if (Math.abs(r) < .3) openDetail();
+        else go(Math.round(T + r));
+      });
+      stage.appendChild(el);
+      tapes.push({ el, sp: el.children[0], cv: el.children[1], v, lift: 0 });
     });
-    stage.appendChild(el);
-    tapes.push({ el, sp: el.children[0], cv: el.children[1], v, lift: 0 });
-  });
+  }
 
   /* geometry */
   let H, ws, d, gap, W, cy;
@@ -371,7 +424,6 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   }
   measure(); addEventListener('resize', measure);
 
-  const TOT = N * COPIES;
   const rel = (v, s) => {
     let r = ((v - s) % TOT + TOT) % TOT;
     if (r >= TOT / 2) r -= TOT;
@@ -385,6 +437,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   let s = START + N, T = s, hover = -1, active = -1, isOpen = false;
   let mx = W / 2, my = innerHeight / 2, cx = mx, cyy = my, tiltX = 0, tiltY = 0, onCover = false;
   const go = t => { T = t; };
+
+  buildShelf();
 
   /* caption swapping */
   function swap(el, html, dir) {
@@ -421,8 +475,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
     const i = ph === 'all' ? 0 : FILMS.findIndex(f => f.phase === ph);
     if (i < 0) return;
     const base = Math.round(T);
-    let r = rel(i, base);
-    r = ((i - base) % N + N) % N;
+    let r = ((i - base) % N + N) % N;
     if (r > N / 2) r -= N;
     go(base + r);
   }));
@@ -578,6 +631,95 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   }
   $('close').onclick = closeDetail;
   detail.addEventListener('pointermove', () => cur.classList.remove('open', 'spine'));
+
+  /* ---------- Admin Upload (pushes directly to GitHub) ---------- */
+  const REPO = 'itachiuchiha915491-tech/MCUBooks-shelf-';
+  const adminModal = $('adminModal'), admStatus = $('admStatus');
+  $('adminBtn').onclick = () => {
+    $('admToken').value = localStorage.getItem('mcu_adm_tok') || '';
+    adminModal.style.display = 'flex';
+  };
+  $('adminClose').onclick = () => { adminModal.style.display = 'none'; };
+
+  const toBase64 = file => new Promise((res, rej) => {
+    const r = new FileReader();
+    r.onload = () => res(r.result.split(',')[1]);
+    r.onerror = rej;
+    r.readAsDataURL(file);
+  });
+
+  async function ghPut(path, base64Content, message, token, sha) {
+    const body = { message, content: base64Content };
+    if (sha) body.sha = sha;
+    const res = await fetch(`https://api.github.com/repos/${REPO}/contents/${path}`, {
+      method: 'PUT',
+      headers: { Authorization: `token ${token}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify(body)
+    });
+    if (!res.ok) throw new Error(`GitHub upload failed (${res.status}) for ${path}`);
+    return res.json();
+  }
+
+  $('admPublish').onclick = async () => {
+    const token = $('admToken').value.trim();
+    const title = $('admTitle').value.trim();
+    const coverFile = $('admCover').files[0];
+    const pdfFile = $('admPdf').files[0];
+    const pdfUrl = $('admPdfUrl').value.trim();
+    if (!token || !title || !coverFile) {
+      admStatus.textContent = 'Please enter Admin Token, Book Title, and Cover Image.';
+      return;
+    }
+    localStorage.setItem('mcu_adm_tok', token);
+    const slug = title.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+    try {
+      admStatus.textContent = 'Uploading cover image...';
+      const coverName = `${slug}.${coverFile.name.split('.').pop().toLowerCase()}`;
+      await ghPut(coverName, await toBase64(coverFile), `Add cover ${coverName}`, token);
+
+      let finalPdf = pdfUrl || '#';
+      if (pdfFile) {
+        admStatus.textContent = 'Uploading PDF...';
+        const pdfName = `${slug}.pdf`;
+        await ghPut(pdfName, await toBase64(pdfFile), `Add PDF ${pdfName}`, token);
+        finalPdf = pdfName;
+      }
+
+      admStatus.textContent = 'Updating books list...';
+      let existing = [], sha = null;
+      const getRes = await fetch(`https://api.github.com/repos/${REPO}/contents/books.json`, {
+        headers: { Authorization: `token ${token}` }
+      });
+      if (getRes.ok) {
+        const data = await getRes.json();
+        sha = data.sha;
+        existing = JSON.parse(atob(data.content.replace(/\n/g, '')));
+      }
+      existing.push({
+        id: slug, t: title, sub: ($('admSub').value || '').toUpperCase(),
+        y: Number($('admYear').value) || 2026, phase: $('admPhase').value,
+        color: $('admColor').value, poster: coverName, pdf: finalPdf,
+        p: $('admDesc').value.trim() || `${title} archive file.`
+      });
+      const jsonB64 = btoa(unescape(encodeURIComponent(JSON.stringify(existing, null, 2))));
+      await ghPut('books.json', jsonB64, `Add book ${title}`, token, sha);
+
+      admStatus.textContent = 'Published! Refresh in ~1 minute after GitHub Pages rebuilds.';
+    } catch (err) {
+      admStatus.textContent = err.message;
+    }
+  };
+
+  // Load admin-added books for ALL visitors
+  fetch('books.json?v=' + Date.now())
+    .then(r => r.ok ? r.json() : [])
+    .then(extra => {
+      if (Array.isArray(extra) && extra.length) {
+        FILMS.push(...extra);
+        buildShelf();
+      }
+    })
+    .catch(() => {});
 })();
 </script>
 </body>
