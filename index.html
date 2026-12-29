@@ -473,7 +473,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .np-chip.on { background: rgba(255,255,255,.26); border-color: rgba(255,255,255,.55); color: #fff; }
 .np-chip img { width: 22px; height: 22px; border-radius: 50%; object-fit: cover; }
 
-/* ---------- CRIMSON MIRROR REFLECTION + CLEAN RED WATER VIDEO ---------- */
+/* ---------- CRIMSON MIRROR REFLECTION + PDF ---------- */
 .detail { position: fixed; inset: 0; z-index: 60; background: #1a0202; color: #fff; visibility: hidden; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; scroll-behavior: smooth; }
 .detail.show { visibility: visible; }
 .ref-hero { position: relative; min-height: 100svh; display: flex; flex-direction: column; justify-content: space-between; padding: 18px 16px 24px; overflow: hidden; background: radial-gradient(circle at 50% 42%, var(--book-accent, #c40e0b) 0%, #5c0404 58%, #140101 100%); }
@@ -605,7 +605,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
         <div class="dyn-island" id="dynIsland" title="Tap to expand">
           <span class="di-dot"></span>
-          <span class="di-text" id="diText">Avengers Theme</span>
+          <span class="di-text" id="diText">All Caps</span>
           <div class="eq" id="eqBars"><i></i><i></i><i></i></div>
           <button class="di-play-mini" id="diPlayMini" type="button" aria-label="Play or pause">▶</button>
         </div>
@@ -683,8 +683,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
       <img class="np-artwork" id="npArtwork" src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Crect width='400' height='400' fill='%2310182b'/%3E%3C/svg%3E" alt="Album artwork">
     </div>
     <div class="np-meta">
-      <div class="np-title" id="npTitle">Avengers Archive Theme</div>
-      <div class="np-artist" id="npArtist">SURYA M</div>
+      <div class="np-title" id="npTitle">All Caps</div>
+      <div class="np-artist" id="npArtist">MF DOOM</div>
     </div>
   </div>
   <div class="np-bottom">
@@ -789,8 +789,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
     <div class="adm-pane hide" id="paneSongs">
       <input id="songEditId" type="hidden" value="">
       <div class="adm-row">
-        <div><label class="lbl">Song Title</label><input id="songAdmTitle" type="text" placeholder="e.g. Avengers Theme"></div>
-        <div><label class="lbl">Artist</label><input id="songAdmArtist" type="text" placeholder="e.g. SURYA M"></div>
+        <div><label class="lbl">Song Title</label><input id="songAdmTitle" type="text" placeholder="e.g. All Caps"></div>
+        <div><label class="lbl">Artist</label><input id="songAdmArtist" type="text" placeholder="e.g. MF DOOM"></div>
       </div>
       <label class="lbl">Song Poster / Album Artwork</label>
       <input id="songAdmCoverFile" type="file" accept="image/*" style="font-size:12px">
@@ -840,10 +840,22 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
     { id:'sw3',       t:'Secret Wars 3',  sub:'EVENT FILE',       y:2015, phase:'SECRET WARS', color:'#2e4038', poster:'secret-wars-3.jpg',  pdf:'pdfs/Secret_Wars_3.pdf',     p:'Secret Wars archive (52.34 MB).' }
   ];
 
+  // Updated default songs matching your new songs.json
   let SONGS = [
-    { id: 'avengers-theme', title: 'Avengers Archive Theme', artist: 'SURYA M', cover: 'iron-man.jpg',      src: '' },
-    { id: 'spidey-suite',   title: 'Spider-Man Suite',       artist: 'SURYA M', cover: 'spider-man.jpg',    src: '' },
-    { id: 'secret-wars',    title: 'Secret Wars Finale',     artist: 'SURYA M', cover: 'secret-wars-1.jpg', src: '' }
+    {
+      id: 'all-caps',
+      title: 'All Caps',
+      artist: 'MF DOOM',
+      cover: 'songs/all-caps.jpg',
+      src: 'songs/all-caps.mp3'
+    },
+    {
+      id: 'avengers-theme',
+      title: 'Avengers Archive Theme',
+      artist: 'SURYA M',
+      cover: 'iron-man.jpg',
+      src: 'songs/avengers-theme.mp3'
+    }
   ];
 
   const COPIES = 3, START = 0;
