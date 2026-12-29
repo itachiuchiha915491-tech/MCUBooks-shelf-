@@ -1,9 +1,9 @@
 [
   {
-    "id": "avengers-theme",
-    "title": "Avengers Archive Theme",
+    "id": "all-caps",
+    "title": "All Caps",
     "artist": "SURYA M",
-    "cover": "iron-man.jpg",
-    "src": ""
+    "cover": "doom-theme.mp3",
+    "src": "songs/all-caps.mp3"
   }
 ]
