@@ -64,5 +64,16 @@
     "poster": "scarlet-witch.jpg",
     "pdf": "scarlet-witch.pdf",
     "p": "Complete Scarlet Witch archive file (2.51 MB)."
+  },
+  {
+    "id": "capmarvel",
+    "t": "Captain Marvel",
+    "sub": "CAROL DANVERS",
+    "y": 2019,
+    "phase": "HEROES",
+    "color": "#1f3d7a",
+    "poster": "captain-marvel.jpg",
+    "pdf": "captain-marvel.pdf",
+    "p": "Complete Captain Marvel archive file (2.74 MB)."
   }
 ]
