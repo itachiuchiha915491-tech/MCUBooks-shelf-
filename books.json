@@ -31,5 +31,16 @@
     "poster": "vision.jpg",
     "pdf": "vision.pdf",
     "p": "Vision archive file."
+  },
+  {
+    "id": "scarlet-witch",
+    "t": "Scarlet Witch",
+    "sub": "SCARLET WITCH ",
+    "y": 2026,
+    "phase": "AVENGERS",
+    "color": "#1f3fb0",
+    "poster": "scarlet-witch.jpg",
+    "pdf": "scarlet-witch.pdf",
+    "p": "Scarlet Witch archive file."
   }
 ]
