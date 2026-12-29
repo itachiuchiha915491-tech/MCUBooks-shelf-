@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" href="icon-512.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Bodoni+Moda:opsz,wght@6..96,700;6..96,900&family=Inter+Tight:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
 <style>
 :root {
   --paper: #EDEBE6;
@@ -19,9 +19,11 @@
   --ink: #141414;
   --muted: #6D6A63;
   --cobalt: #1F3FB0;
+  --yellow: #F5E625;
   --red: #C81D25;
   --sans: "Inter Tight", system-ui, sans-serif;
   --serif: "Newsreader", Georgia, serif;
+  --editorial: "Bodoni Moda", Georgia, serif;
   --display: "Anton", Impact, sans-serif;
   --ease: cubic-bezier(.2,.8,.2,1);
   --H: min(46vh, 31vw);
@@ -197,10 +199,10 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .cur.btn .ring { transform: scale(.55); }
 .cur.btn .dot { transform: scale(0); }
 
-/* ---------- CINEMATIC DETAIL VIEW (Deadpool-style + Swipe-Up PDF) ---------- */
+/* ---------- STYLISH EDITORIAL DETAIL VIEW ("TASTE" Poster Style) ---------- */
 .detail {
   position: fixed; inset: 0; z-index: 60;
-  background: #0b0b0c; color: #f5f5f5;
+  background: #050506; color: #f5f5f5;
   visibility: hidden; overflow-y: auto; overflow-x: hidden;
   -webkit-overflow-scrolling: touch;
   scroll-behavior: smooth;
@@ -212,141 +214,132 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   position: relative;
   min-height: 100svh;
   display: flex; flex-direction: column; justify-content: space-between;
-  padding: 20px 20px 28px;
-  background: radial-gradient(circle at 50% 35%, rgba(255,255,255,.08), transparent 60%), #0b0b0c;
+  padding: 20px 18px 26px;
+  overflow: hidden;
+  background: #050506;
   scroll-snap-align: start;
 }
 
+/* Full-bleed poster background with fisheye/vignette framing */
+.cine-bg {
+  position: absolute; inset: 0; z-index: 0; overflow: hidden;
+}
+.cine-bg img {
+  width: 100%; height: 100%; object-fit: cover; object-position: center 22%;
+  filter: brightness(.62) contrast(1.1) saturate(1.12);
+  transform: scale(1.06);
+}
+.cine-bg::after {
+  content: ""; position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse at center, rgba(0,0,0,.08) 38%, rgba(0,0,0,.88) 92%),
+    linear-gradient(to bottom, rgba(0,0,0,.55) 0%, rgba(0,0,0,.15) 45%, rgba(0,0,0,.85) 100%);
+}
+
 .cine-top {
-  display: flex; justify-content: space-between; align-items: center;
-  z-index: 5; gap: 12px;
+  position: relative; z-index: 5;
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
 }
 .cine-close {
   display: inline-flex; align-items: center; height: 28px; padding: 0 12px;
-  border: 1px solid rgba(255,255,255,.45); color: #fff;
+  border: 1px solid rgba(255,255,255,.55); color: #fff;
   font: 600 10px/1 var(--sans); letter-spacing: .12em; text-transform: uppercase;
-  background: rgba(0,0,0,.4); backdrop-filter: blur(6px);
+  background: rgba(0,0,0,.45); backdrop-filter: blur(8px);
 }
 .cine-brand {
-  font: 700 11px/1 var(--sans); letter-spacing: .32em; color: #fff; opacity: .9;
+  font: 700 11px/1 var(--sans); letter-spacing: .34em; color: var(--yellow);
 }
 .cine-subtag {
-  font: 600 10px/1 var(--sans); letter-spacing: .12em; color: rgba(255,255,255,.65);
+  font: 600 10px/1 var(--sans); letter-spacing: .12em; color: rgba(255,255,255,.85);
   text-transform: uppercase;
 }
 
-.cine-stage {
-  position: relative; flex: 1;
-  display: flex; align-items: center; justify-content: center;
-  padding: 28px 0 16px; min-height: 52svh;
+/* Center editorial typography overlapping poster */
+.cine-center {
+  position: relative; z-index: 3;
+  flex: 1; display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center; padding: 24px 0; gap: 12px;
 }
+.cine-kicker {
+  font: 700 11px/1 var(--sans); letter-spacing: .24em;
+  text-transform: uppercase; color: var(--yellow);
+  text-shadow: 0 2px 12px rgba(0,0,0,.75);
+}
+.cine-title-wrap {
+  position: relative; width: 100%;
+  display: grid; grid-template-columns: 1fr auto 1fr;
+  align-items: center; gap: 10px;
+}
+.cine-side {
+  font: 500 9.5px/1.4 var(--sans); letter-spacing: .2em;
+  text-transform: uppercase; color: rgba(255,255,255,.82);
+  text-shadow: 0 2px 10px rgba(0,0,0,.85);
+}
+.cine-side b {
+  display: block; color: var(--yellow); font-size: 9px; margin-bottom: 3px;
+}
+.cine-side.left { text-align: left; }
+.cine-side.right { text-align: right; }
+
 .cine-bigtitle {
-  position: absolute; inset: 0;
-  display: flex; align-items: center; justify-content: center;
-  font: 400 clamp(56px, 21vw, 220px)/.9 var(--display);
-  text-transform: uppercase; letter-spacing: .02em;
-  color: #fff; text-align: center;
-  line-height: .88;
-  opacity: .95; pointer-events: none; z-index: 1;
-  padding: 0 8px; word-break: break-word;
-}
-.cine-poster-wrap {
-  position: relative; z-index: 2;
-  width: min(56vw, 270px); aspect-ratio: 2 / 3;
-  border-radius: 6px; overflow: hidden;
-  box-shadow: 0 28px 65px rgba(0,0,0,.78);
-  border: 1px solid rgba(255,255,255,.16);
-}
-.cine-poster-wrap img {
-  width: 100%; height: 100%; object-fit: cover; display: block;
+  font: 900 clamp(44px, 13.5vw, 138px)/.88 var(--editorial);
+  text-transform: uppercase; letter-spacing: -.04em;
+  color: var(--yellow);
+  text-shadow: 0 12px 38px rgba(0,0,0,.62);
+  transform: scaleY(1.22);
+  max-width: 72vw; word-break: break-word;
 }
 
-.cine-ticker {
-  position: relative; left: -20px; width: calc(100% + 40px);
-  background: var(--book-accent, var(--red)); color: #fff;
-  padding: 7px 0; overflow: hidden; white-space: nowrap;
-  font: 700 10px/1 var(--sans); letter-spacing: .16em; text-transform: uppercase;
-  border-top: 1px solid rgba(255,255,255,.2);
-  border-bottom: 1px solid rgba(255,255,255,.2);
+.cine-presents {
+  margin-top: 18px;
+  font: 700 10px/1 var(--sans); letter-spacing: .28em;
+  text-transform: uppercase; color: var(--yellow);
+  text-shadow: 0 2px 10px rgba(0,0,0,.85);
 }
-.cine-ticker-inner {
-  display: inline-block; padding-left: 10px;
-  animation: ticker 18s linear infinite;
-}
-@keyframes ticker {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
-}
-
-.cine-meta-row {
-  display: flex; align-items: center; justify-content: center;
-  gap: 16px; padding: 20px 0 12px; flex-wrap: wrap;
-}
-.cine-badge {
-  width: 68px; height: 68px; border-radius: 50%;
-  display: flex; flex-direction: column; align-items: center; justify-content: center;
-  border: 1px solid rgba(255,255,255,.28); text-align: center;
-  background: rgba(255,255,255,.04);
-}
-.cine-badge.accent {
-  background: var(--book-accent, var(--red)); border-color: transparent;
-}
-.cine-badge.light {
-  background: #fff; color: #111; border-color: transparent;
-}
-.cine-badge small {
-  font: 600 8px/1 var(--sans); letter-spacing: .1em; text-transform: uppercase;
-  opacity: .72; margin-bottom: 4px;
-}
-.cine-badge b {
-  font: 700 13px/1 var(--sans); letter-spacing: .04em;
-}
-
 .cine-desc {
-  max-width: 540px; margin: 0 auto; text-align: center;
-  font: 400 14.5px/1.5 var(--serif); color: rgba(255,255,255,.8);
-  padding: 4px 8px 14px;
+  max-width: 440px; margin: 2px auto 0; text-align: center;
+  font: 400 13.5px/1.45 var(--serif); color: rgba(255,255,255,.88);
+  text-shadow: 0 2px 10px rgba(0,0,0,.8);
 }
 
+.cine-bottom {
+  position: relative; z-index: 4;
+  display: flex; flex-direction: column; align-items: center; gap: 12px;
+}
 .cine-swipe {
-  display: flex; flex-direction: column; align-items: center; gap: 6px;
-  color: rgba(255,255,255,.85); padding-top: 6px;
-  font: 600 10px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase;
+  display: flex; flex-direction: column; align-items: center; gap: 7px;
+  color: #fff; font: 700 10px/1 var(--sans); letter-spacing: .16em;
+  text-transform: uppercase; width: 100%; padding: 6px 0;
 }
 .cine-swipe-pill {
-  width: 36px; height: 4px; border-radius: 99px; background: rgba(255,255,255,.45);
+  width: 38px; height: 4px; border-radius: 99px; background: var(--yellow);
 }
 
-/* Smooth staggered animations on the cinematic detail page */
+/* Smooth staggered animations */
+.detail.show .cine-bg img {
+  animation: bgZoom 1.2s var(--ease) both;
+}
 .detail.show .cine-bigtitle {
   animation: titlePop .75s var(--ease) both;
 }
-.detail.show .cine-poster-wrap {
-  animation: posterRise .8s cubic-bezier(.16,1,.3,1) .08s both;
-}
-.detail.show .cine-meta-row .cine-badge {
-  animation: badgeIn .55s var(--ease) both;
-}
-.detail.show .cine-meta-row .cine-badge:nth-child(2) { animation-delay: .12s; }
-.detail.show .cine-meta-row .cine-badge:nth-child(3) { animation-delay: .2s; }
-.detail.show .cine-desc {
-  animation: fadeUp .65s var(--ease) .18s both;
+.detail.show .cine-kicker,
+.detail.show .cine-presents,
+.detail.show .cine-desc,
+.detail.show .cine-side {
+  animation: fadeUp .65s var(--ease) .14s both;
 }
 .detail.show .cine-swipe {
   animation: swipeBounce 2s ease-in-out infinite;
 }
 
+@keyframes bgZoom {
+  from { opacity: 0; transform: scale(1.16); }
+  to { opacity: 1; transform: scale(1.06); }
+}
 @keyframes titlePop {
-  from { opacity: 0; transform: scale(.88) translateY(18px); }
-  to { opacity: .95; transform: scale(1) translateY(0); }
-}
-@keyframes posterRise {
-  from { opacity: 0; transform: translateY(48px) scale(.92); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
-}
-@keyframes badgeIn {
-  from { opacity: 0; transform: translateY(16px) scale(.85); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
+  from { opacity: 0; transform: scaleY(1.22) scale(.9) translateY(20px); }
+  to { opacity: 1; transform: scaleY(1.22) scale(1) translateY(0); }
 }
 @keyframes fadeUp {
   from { opacity: 0; transform: translateY(14px); }
@@ -357,14 +350,14 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   50% { transform: translateY(-6px); }
 }
 
-/* White rounded swipe-up PDF section */
+/* White rounded swipe-up PDF section (No download button, fast inline reader) */
 .cine-pdf-sheet {
   position: relative;
   min-height: 100svh;
   background: #ffffff; color: #111111;
   border-radius: 28px 28px 0 0;
-  padding: 20px 18px 28px;
-  display: flex; flex-direction: column; gap: 14px;
+  padding: 18px 14px 20px;
+  display: flex; flex-direction: column; gap: 12px;
   box-shadow: 0 -20px 50px rgba(0,0,0,.55);
   scroll-snap-align: start;
 }
@@ -373,45 +366,39 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   background: rgba(0,0,0,.18); margin: 0 auto 2px;
 }
 .pdf-head {
-  display: flex; justify-content: space-between; align-items: flex-end; gap: 12px;
-  border-bottom: 1px solid rgba(0,0,0,.12); padding-bottom: 12px; flex-wrap: wrap;
+  display: flex; justify-content: space-between; align-items: flex-end; gap: 10px;
+  border-bottom: 1px solid rgba(0,0,0,.12); padding-bottom: 10px;
 }
 .pdf-head-title {
-  font: 400 clamp(28px, 7vw, 48px)/.95 var(--display);
+  font: 400 clamp(26px, 7vw, 44px)/.95 var(--display);
   text-transform: uppercase; letter-spacing: .01em; color: #111;
 }
 .pdf-head-sub {
-  font: 600 10px/1 var(--sans); letter-spacing: .12em;
+  font: 600 9.5px/1 var(--sans); letter-spacing: .12em;
   text-transform: uppercase; color: var(--muted); margin-bottom: 4px;
 }
-.pdf-actions { display: flex; gap: 8px; }
 .pdf-btn {
   display: inline-flex; align-items: center; height: 34px; padding: 0 14px;
   border: 1px solid #111; font: 600 10px/1 var(--sans);
   letter-spacing: .1em; text-transform: uppercase; text-decoration: none;
-  background: #111; color: #fff;
+  background: #111; color: #fff; white-space: nowrap;
 }
-.pdf-btn.alt { background: #fff; color: #111; }
 
 .pdf-frame-wrap {
-  flex: 1; min-height: 70svh; width: 100%;
+  flex: 1; min-height: 78svh; width: 100%;
   border: 1px solid rgba(0,0,0,.12); border-radius: 12px;
-  overflow: hidden; background: #f2f2f2; position: relative;
+  overflow: hidden; background: #f5f4f0; position: relative;
 }
 .pdf-frame {
-  width: 100%; height: 100%; min-height: 70svh; border: 0; display: block;
+  width: 100%; height: 100%; min-height: 78svh; border: 0; display: block;
 }
 .pdf-fallback {
   display: none; position: absolute; inset: 0; z-index: 2;
   background: #f7f6f2; color: #111; padding: 28px;
   flex-direction: column; align-items: center; justify-content: center;
-  text-align: center; gap: 14px;
+  text-align: center; gap: 12px;
 }
 .pdf-fallback.show { display: flex; }
-.pdf-credit {
-  text-align: center; font: italic 400 13px/1.3 var(--serif); color: var(--muted);
-  padding-top: 2px;
-}
 
 /* admin modal */
 .adm-modal {
@@ -453,7 +440,9 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .arrow.r { right: 6px; }
   .foot { left: 16px; right: 16px; bottom: 18px; }
   .foot .lbl { font-size: 9px; }
-  .cine-badge { width: 62px; height: 62px; }
+  .cine-title-wrap { grid-template-columns: 1fr; gap: 8px; }
+  .cine-side.left, .cine-side.right { text-align: center; }
+  .cine-bigtitle { max-width: 96vw; font-size: clamp(46px, 16vw, 88px); }
 }
 </style>
 </head>
@@ -499,47 +488,40 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   <span class="lbl"><a href="#">FB</a> / <a href="#">TW</a></span>
 </footer>
 
-<!-- Cinematic Detail View + Swipe-Up Inline PDF Reader -->
+<!-- Stylish Editorial Detail View + Fast Swipe-Up Inline PDF Reader -->
 <div class="detail" id="detail" role="dialog" aria-modal="true" aria-label="File detail">
   <section class="cine-hero">
+    <div class="cine-bg">
+      <img id="dPoster" src="" alt="">
+    </div>
+
     <div class="cine-top">
       <button class="cine-close" id="close">Close</button>
       <div class="cine-brand">SURYA M</div>
-      <div class="cine-subtag" id="dS">AVENGERS</div>
+      <div class="cine-subtag" id="dYearTop">2026</div>
     </div>
 
-    <div class="cine-stage">
-      <div class="cine-bigtitle" id="dT">SPIDER-MAN</div>
-      <div class="cine-poster-wrap">
-        <img id="dPoster" src="" alt="">
-      </div>
-    </div>
+    <div class="cine-center">
+      <div class="cine-kicker" id="dKicker">CAROL DANVERS</div>
 
-    <div>
-      <div class="cine-ticker">
-        <div class="cine-ticker-inner" id="dTicker">
-          ● AVENGERS ARCHIVE ● CURATED BY SURYA M ● SWIPE UP TO READ PDF ● AVENGERS ARCHIVE ● CURATED BY SURYA M ● SWIPE UP TO READ PDF ●
+      <div class="cine-title-wrap">
+        <div class="cine-side left">
+          <b>CHARACTER</b>
+          <span id="dS">AVENGERS</span>
         </div>
-      </div>
-
-      <div class="cine-meta-row">
-        <div class="cine-badge light">
-          <small>Year</small>
-          <b id="dYear">2026</b>
-        </div>
-        <div class="cine-badge accent">
-          <small>Phase</small>
-          <b id="dPhase">HEROES</b>
-        </div>
-        <div class="cine-badge">
-          <small>Format</small>
-          <b>PDF</b>
+        <div class="cine-bigtitle" id="dT">SPIDER-MAN</div>
+        <div class="cine-side right">
+          <b>PHASE</b>
+          <span id="dPhase">HEROES</span>
         </div>
       </div>
 
+      <div class="cine-presents">SURYA M PRESENTS</div>
       <p class="cine-desc" id="dP"></p>
+    </div>
 
-      <button class="cine-swipe" id="swipeToPdf" style="width:100%">
+    <div class="cine-bottom">
+      <button class="cine-swipe" id="swipeToPdf">
         <span class="cine-swipe-pill"></span>
         <span>Swipe Up For PDF ▲</span>
       </button>
@@ -553,20 +535,15 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
         <div class="pdf-head-sub">Curated by SURYA M</div>
         <div class="pdf-head-title" id="pdfTitle">PDF ARCHIVE</div>
       </div>
-      <div class="pdf-actions">
-        <a class="pdf-btn alt" id="pdfDownload" href="#" download>Download</a>
-        <button class="pdf-btn" id="pdfBackTop" type="button">Back to Top</button>
-      </div>
+      <button class="pdf-btn" id="pdfBackTop" type="button">Back to Top</button>
     </div>
     <div class="pdf-frame-wrap">
-      <iframe class="pdf-frame" id="pdfFrame" title="PDF Reader" loading="lazy"></iframe>
+      <iframe class="pdf-frame" id="pdfFrame" title="PDF Reader" loading="eager"></iframe>
       <div class="pdf-fallback" id="pdfFallback">
-        <strong class="lbl" style="font-size:12px">PDF Preview Unavailable</strong>
-        <span style="font-size:13px;color:var(--muted);max-width:260px">This file hasn't been uploaded yet or your browser blocked the inline preview.</span>
-        <a class="pdf-btn" id="pdfFallbackOpen" href="#" target="_blank" rel="noopener">Open / Download PDF</a>
+        <strong class="lbl" style="font-size:12px">PDF Not Added Yet</strong>
+        <span style="font-size:13px;color:var(--muted);max-width:260px">Upload this file in the Admin panel to read it here.</span>
       </div>
     </div>
-    <div class="pdf-credit">If your mobile browser asks to download the PDF instead of previewing, tap Download above.</div>
   </section>
 </div>
 
@@ -846,17 +823,19 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   }
   requestAnimationFrame(frame);
 
-  /* ---------- Cinematic Detail View + Inline PDF Viewer + Fallback ---------- */
+  /* ---------- Stylish Detail View + Fast Native Inline PDF Viewer ---------- */
   const detail = $('detail'), pdfSheet = $('pdfSheet'), pdfFrame = $('pdfFrame');
-  const pdfFallback = $('pdfFallback'), pdfFallbackOpen = $('pdfFallbackOpen');
+  const pdfFallback = $('pdfFallback');
 
-  function formatInlinePdfUrl(url) {
+  function formatFastPdfUrl(url) {
     if (!url || url === '#') return '';
+    // Convert Google Drive share links into fast embeddable preview URLs
     const driveMatch = url.match(/drive\.google\.com\/file\/d\/([^/]+)/);
     if (driveMatch) return `https://drive.google.com/file/d/${driveMatch[1]}/preview`;
+    // Direct native PDF URL loads way faster than Google Docs gview
     const fullUrl = new URL(url, location.href).href;
     if (/\.pdf(\?|$)/i.test(fullUrl)) {
-      return `https://docs.google.com/gview?embedded=true&url=${encodeURIComponent(fullUrl)}`;
+      return `${fullUrl}#toolbar=0&navpanes=0&view=FitH`;
     }
     return fullUrl;
   }
@@ -865,38 +844,34 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
     if (isOpen) return;
     isOpen = true; T = Math.round(T);
     const f = FILMS[active];
-    detail.style.setProperty('--book-accent', f.color || '#C81D25');
     $('dT').textContent = f.t;
+    $('dKicker').textContent = f.sub || f.phase;
     $('dS').textContent = f.sub || f.phase;
-    $('dYear').textContent = f.y || '2026';
+    $('dYearTop').textContent = f.y || '2026';
     $('dPhase').textContent = f.phase === 'SECRET WARS' ? 'S. WARS' : f.phase;
     $('dP').textContent = f.p || `${f.t} archive file.`;
     $('dPoster').src = f.poster;
     $('dPoster').alt = f.t;
     $('pdfTitle').textContent = `${f.t} PDF`;
-    $('dTicker').textContent =
-      `● ${f.t.toUpperCase()} ● ${f.sub || f.phase} ● CURATED BY SURYA M ● SWIPE UP TO READ PDF ● ${f.t.toUpperCase()} ● ${f.sub || f.phase} ● CURATED BY SURYA M ● SWIPE UP TO READ PDF ●`;
 
     const rawPdf = f.pdf || '#';
     const hasPdf = rawPdf && rawPdf !== '#';
-    $('pdfDownload').href = hasPdf ? rawPdf : '#';
     pdfFallback.classList.toggle('show', !hasPdf);
-    pdfFallbackOpen.href = hasPdf ? rawPdf : '#';
-    pdfFrame.src = hasPdf ? formatInlinePdfUrl(rawPdf) : '';
+    pdfFrame.src = hasPdf ? formatFastPdfUrl(rawPdf) : '';
 
     detail.scrollTop = 0;
     detail.classList.add('show');
     detail.animate(
-      [{ opacity: 0, transform: 'translateY(36px)' }, { opacity: 1, transform: 'translateY(0)' }],
-      { duration: reduce ? 1 : 450, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'both' }
+      [{ opacity: 0, transform: 'translateY(32px)' }, { opacity: 1, transform: 'translateY(0)' }],
+      { duration: reduce ? 1 : 400, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'both' }
     );
   }
 
   function closeDetail() {
     if (!isOpen) return;
     const a = detail.animate(
-      [{ opacity: 1, transform: 'translateY(0)' }, { opacity: 0, transform: 'translateY(28px)' }],
-      { duration: reduce ? 1 : 320, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'both' }
+      [{ opacity: 1, transform: 'translateY(0)' }, { opacity: 0, transform: 'translateY(24px)' }],
+      { duration: reduce ? 1 : 300, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'both' }
     );
     a.onfinish = () => {
       detail.classList.remove('show');
