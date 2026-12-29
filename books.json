@@ -53,5 +53,16 @@
     "poster": "spider-man.jpg",
     "pdf": "spiderman.pdf",
     "p": "Complete Spider-Man archive file (4.45 MB)."
+  },
+  {
+    "id": "scarlet",
+    "t": "Scarlet Witch",
+    "sub": "WANDA MAXIMOFF",
+    "y": 2015,
+    "phase": "HEROES",
+    "color": "#7a1c33",
+    "poster": "scarlet-witch.jpg",
+    "pdf": "scarlet-witch.pdf",
+    "p": "Complete Scarlet Witch archive file (2.51 MB)."
   }
 ]
