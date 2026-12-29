@@ -9,5 +9,16 @@
     "poster": "spider-man.jpg",
     "pdf": "spider-man.pdf",
     "p": "Spider-man archive file."
+  },
+  {
+    "id": "thor",
+    "t": "Thor",
+    "sub": "",
+    "y": 2026,
+    "phase": "AVENGERS",
+    "color": "#1f3fb0",
+    "poster": "thor.jpg",
+    "pdf": "thor.pdf",
+    "p": "Thor archive file."
   }
 ]
