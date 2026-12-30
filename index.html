@@ -275,13 +275,13 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .ref-vertical::after { content: ""; width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,.92); display: block; }
 .ref-composition { position: relative; width: 100%; display: flex; flex-direction: column; align-items: center; --posterW: min(64vw, 310px, 34svh); }
 .ref-block { position: relative; width: 100%; display: flex; align-items: flex-end; justify-content: center; }
-.ref-bigtitle { position: absolute; left: 0; right: 0; bottom: 0; font: 400 clamp(78px, 27vw, 240px)/.82 var(--display); text-transform: uppercase; color: rgba(255,255,255,.96); text-align: center; line-height: .82; z-index: 1; pointer-events: none; word-break: break-word; }
+.ref-bigtitle { position: absolute; left: -4vw; right: -4vw; bottom: -4px; font: 400 clamp(110px, 34vw, 360px)/.78 var(--display); text-transform: uppercase; color: rgba(255,255,255,.98); text-align: center; line-height: .78; letter-spacing: -.01em; z-index: 1; pointer-events: none; word-break: break-word; text-shadow: 0 18px 50px rgba(0,0,0,.35); }
 .ref-poster { position: relative; z-index: 2; width: var(--posterW); aspect-ratio: 2 / 3; border-radius: 6px 6px 0 0; overflow: hidden; box-shadow: 0 18px 46px rgba(0,0,0,.68); border: 1px solid rgba(255,255,255,.2); border-bottom: 0; }
 .ref-poster img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .ref-floor-line { width: 100%; height: 2px; background: linear-gradient(90deg, transparent 0%, rgba(255,70,70,.7) 50%, transparent 100%); position: relative; z-index: 6; }
 .ref-mirror-wrap { position: relative; width: 100%; height: clamp(160px, 28svh, 260px); overflow: hidden; background: transparent; -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,.85) 55%, rgba(0,0,0,0) 100%); mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,.85) 55%, rgba(0,0,0,0) 100%); }
 .red-water-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center bottom; filter: hue-rotate(140deg) saturate(3.4) contrast(1.18) brightness(.88); z-index: 1; }
-.ref-mirror-poster { position: relative; z-index: 2; width: var(--posterW); aspect-ratio: 2 / 3; margin: 0 auto; transform: scaleY(-1); transform-origin: center top; opacity: .38; mix-blend-mode: screen; pointer-events: none; -webkit-mask-image: linear-gradient(to top, rgba(0,0,0,.95) 0%, rgba(0,0,0,0) 75%); mask-image: linear-gradient(to top, rgba(0,0,0,.95) 0%, rgba(0,0,0,0) 75%); }
+.ref-mirror-poster { position: relative; z-index: 2; width: var(--posterW); aspect-ratio: 2 / 3; margin: 0 auto; transform: scaleY(-1); transform-origin: center top; opacity: .58; mix-blend-mode: screen; pointer-events: none; -webkit-mask-image: linear-gradient(to top, rgba(0,0,0,1) 0%, rgba(0,0,0,.6) 45%, rgba(0,0,0,0) 88%); mask-image: linear-gradient(to top, rgba(0,0,0,1) 0%, rgba(0,0,0,.6) 45%, rgba(0,0,0,0) 88%); }
 .ref-mirror-poster img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .ref-bottom { position: relative; z-index: 8; display: flex; flex-direction: column; align-items: center; gap: 10px; }
 .ref-desc { max-width: 440px; text-align: center; font: 400 13.5px/1.45 var(--serif); color: rgba(255,255,255,.88); }
@@ -699,12 +699,26 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   $('swipeToPdf').onclick = () => pdfSheet.scrollIntoView({ behavior: 'smooth' });
   $('pdfBackTop').onclick = () => detail.scrollTo({ top: 0, behavior: 'smooth' });
 
-  /* ---------- Admin Panel ---------- */
+  /* ---------- Admin Panel with Auto-Fill ---------- */
   const REPO = 'itachiuchiha915491-tech/MCUBooks-shelf-';
   const adminModal = $('adminModal'), admStatus = $('admStatus'), bookSuggestions = $('bookSuggestions');
   const setStatus = (msg, isErr) => { admStatus.textContent = msg; admStatus.classList.toggle('err', !!isErr); };
   function refreshSuggestions() { bookSuggestions.innerHTML = FILMS.map(f => `<option value="${f.t}"></option>`).join(''); }
   refreshSuggestions();
+
+  $('admTitle').addEventListener('input', () => {
+    const val = $('admTitle').value.trim().toLowerCase();
+    const match = FILMS.find(f => f.t.toLowerCase() === val);
+    if (!match) return;
+    $('admSub').value = match.sub || '';
+    $('admYear').value = match.y || 2026;
+    $('admColor').value = match.color || '#1f3fb0';
+    $('admPhase').value = match.phase || 'AVENGERS';
+    $('admDesc').value = match.p || '';
+    $('admCoverName').value = match.poster || '';
+    if (match.poster) $('admSkipCover').checked = true;
+  });
+
   $('adminBtn').onclick = () => { $('admToken').value = localStorage.getItem('mcu_adm_tok') || ''; refreshSuggestions(); setStatus('', false); adminModal.style.display = 'flex'; };
   $('adminClose').onclick = () => { adminModal.style.display = 'none'; };
 
