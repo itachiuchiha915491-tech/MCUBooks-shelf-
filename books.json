@@ -86,5 +86,16 @@
     "poster": "war-machine.jpg",
     "pdf": "war-machine.pdf",
     "p": "Complete War Machine archive file (1.75 MB)."
+  },
+  {
+    "id": "hulk",
+    "t": "Hulk",
+    "sub": "BRUCE BANNER",
+    "y": 2008,
+    "phase": "AVENGERS",
+    "color": "#436436",
+    "poster": "hulk.jpg",
+    "pdf": "pdfs/Hulk_Bruce_Banner_Complete_Life_Story.pdf",
+    "p": "Complete Hulk / Bruce Banner archive file (2.92 MB)."
   }
 ]
