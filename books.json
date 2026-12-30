@@ -119,5 +119,16 @@
     "poster": "hawkeye.jpg",
     "pdf": "pdfs/Hawkeye_Complete_Life_Story.pdf",
     "p": "Complete Hawkeye archive file (2.10 MB)."
+  },
+  {
+    "id": "panther",
+    "t": "Black Panther",
+    "sub": "T'CHALLA",
+    "y": 2016,
+    "phase": "HEROES",
+    "color": "#262626",
+    "poster": "black-panther.jpg",
+    "pdf": "pdfs/Black_Panther_Complete_Life_Story.pdf",
+    "p": "Complete Black Panther archive file (2.70 MB)."
   }
 ]
