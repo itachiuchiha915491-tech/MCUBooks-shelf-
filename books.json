@@ -108,5 +108,16 @@
     "poster": "secret-wars-3.jpg",
     "pdf": "pdfs/Secret_Wars_Chapter_3.pdf",
     "p": "Secret Wars archive (52.34 MB)."
+  },
+  {
+    "id": "hawkeye",
+    "t": "Hawkeye",
+    "sub": "CLINT BARTON",
+    "y": 2012,
+    "phase": "AVENGERS",
+    "color": "#4f3063",
+    "poster": "hawkeye.jpg",
+    "pdf": "pdfs/Hawkeye_Complete_Life_Story.pdf",
+    "p": "Complete Hawkeye archive file (2.10 MB)."
   }
 ]
