@@ -130,5 +130,16 @@
     "poster": "black-panther.jpg",
     "pdf": "pdfs/Black_Panther_Complete_Life_Story.pdf",
     "p": "Complete Black Panther archive file (2.70 MB)."
+  },
+  {
+    "id": "widow",
+    "t": "Black Widow",
+    "sub": "NATASHA ROMANOFF",
+    "y": 2012,
+    "phase": "AVENGERS",
+    "color": "#1c1c1e",
+    "poster": "black-widow.jpg",
+    "pdf": "pdfs/Black_Widow_Complete_Life_Story.pdf",
+    "p": "Complete Black Widow archive file (3.05 MB)."
   }
 ]
