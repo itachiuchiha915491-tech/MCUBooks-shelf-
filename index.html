@@ -9,6 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="apple-touch-icon" href="icon-512.png">
+<link rel="prefetch" href="music.html" as="document">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
@@ -193,45 +194,56 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 }
 @keyframes discSpin { to { transform: rotate(360deg); } }
 
-/* Full-screen cinematic portal transition overlay */
+/* GPU-composited lag-free portal transition overlay */
 .portal-fx {
-  position: fixed; inset: 0; z-index: 200;
+  position: fixed;
+  inset: 0;
+  z-index: 200;
   pointer-events: none;
-  display: flex; align-items: center; justify-content: center;
+  display: grid;
+  place-items: center;
+  opacity: 0;
   visibility: hidden;
+  transition: opacity .16s ease;
 }
-.portal-fx.active { visibility: visible; pointer-events: auto; }
+.portal-fx.active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
 .portal-wave {
   position: fixed;
-  width: 48px; height: 48px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 50% 50%, #1f3fb0 0%, #091129 52%, #04050a 100%);
-  transform: scale(0);
-  opacity: 1;
-  transition: transform .88s cubic-bezier(.72, 0, .16, 1);
-  will-change: transform;
+  inset: 0;
+  background: radial-gradient(circle at var(--px, 50%) var(--py, 88%), #1f3fb0 0%, #091129 48%, #04050a 100%);
+  clip-path: circle(0px at var(--px, 50%) var(--py, 88%));
+  transition: clip-path .52s cubic-bezier(.22, 1, .36, 1);
+  will-change: clip-path;
 }
 .portal-fx.active .portal-wave {
-  transform: scale(65);
+  clip-path: circle(150vmax at var(--px, 50%) var(--py, 88%));
 }
 .portal-ring {
-  position: relative; z-index: 2;
-  width: 112px; height: 112px;
+  position: relative;
+  z-index: 2;
+  width: 112px;
+  height: 112px;
   border-radius: 50%;
-  border: 2px solid rgba(255, 255, 255, .85);
-  box-shadow: 0 0 40px rgba(72, 132, 255, .9), inset 0 0 24px rgba(72, 132, 255, .55);
-  display: grid; place-items: center;
+  border: 2px solid rgba(255, 255, 255, .88);
+  box-shadow: 0 0 34px rgba(72, 132, 255, .85), inset 0 0 20px rgba(72, 132, 255, .5);
+  display: grid;
+  place-items: center;
   color: #fff;
   font: 700 10px/1 var(--sans);
   letter-spacing: .28em;
   text-transform: uppercase;
   opacity: 0;
-  transform: scale(.4) rotate(-25deg);
-  transition: opacity .35s ease .18s, transform .72s cubic-bezier(.2, .9, .2, 1) .14s;
+  transform: translate3d(0, 0, 0) scale(.55);
+  transition: opacity .28s ease .12s, transform .48s cubic-bezier(.22, 1, .36, 1) .08s;
+  will-change: transform, opacity;
 }
 .portal-fx.active .portal-ring {
   opacity: 1;
-  transform: scale(1.08) rotate(0deg);
+  transform: translate3d(0, 0, 0) scale(1.06);
 }
 
 .foot {
@@ -262,9 +274,17 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .cur.btn .ring { transform: scale(.55); }
 .cur.btn .dot { transform: scale(0); }
 
-/* ---------- CRIMSON MIRROR REFLECTION + PDF ---------- */
-.detail { position: fixed; inset: 0; z-index: 60; background: #1a0202; color: #fff; visibility: hidden; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; scroll-behavior: smooth; }
-.detail.show { visibility: visible; }
+/* ---------- CRIMSON MIRROR REFLECTION + BOOK OPEN ANIMATION + PDF ---------- */
+.detail {
+  position: fixed; inset: 0; z-index: 60; background: #1a0202; color: #fff;
+  opacity: 0; visibility: hidden; pointer-events: none;
+  overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; scroll-behavior: smooth;
+  transition: opacity .38s cubic-bezier(.22, 1, .36, 1), visibility .38s cubic-bezier(.22, 1, .36, 1);
+  will-change: opacity;
+}
+.detail.show {
+  opacity: 1; visibility: visible; pointer-events: auto;
+}
 .ref-hero { position: relative; min-height: 100svh; display: flex; flex-direction: column; justify-content: space-between; padding: 18px 16px 24px; overflow: hidden; background: radial-gradient(circle at 50% 42%, var(--book-accent, #c40e0b) 0%, #5c0404 58%, #140101 100%); }
 .ref-top { position: relative; z-index: 10; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .ref-close { display: inline-flex; align-items: center; height: 28px; padding: 0 12px; border: 1px solid rgba(255,255,255,.55); color: #fff; font: 600 10px/1 var(--sans); letter-spacing: .12em; text-transform: uppercase; background: rgba(0,0,0,.35); }
@@ -275,15 +295,44 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .ref-vertical::after { content: ""; width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,.92); display: block; }
 .ref-composition { position: relative; width: 100%; display: flex; flex-direction: column; align-items: center; --posterW: min(64vw, 310px, 34svh); }
 .ref-block { position: relative; width: 100%; display: flex; align-items: flex-end; justify-content: center; }
-.ref-bigtitle { position: absolute; left: -4vw; right: -4vw; bottom: -4px; font: 400 clamp(110px, 34vw, 360px)/.78 var(--display); text-transform: uppercase; color: rgba(255,255,255,.98); text-align: center; line-height: .78; letter-spacing: -.01em; z-index: 1; pointer-events: none; word-break: break-word; text-shadow: 0 18px 50px rgba(0,0,0,.35); }
-.ref-poster { position: relative; z-index: 2; width: var(--posterW); aspect-ratio: 2 / 3; border-radius: 6px 6px 0 0; overflow: hidden; box-shadow: 0 18px 46px rgba(0,0,0,.68); border: 1px solid rgba(255,255,255,.2); border-bottom: 0; }
+.ref-bigtitle {
+  position: absolute; left: -4vw; right: -4vw; bottom: -4px;
+  font: 400 clamp(110px, 34vw, 360px)/.78 var(--display);
+  text-transform: uppercase; color: rgba(255,255,255,.98); text-align: center;
+  line-height: .78; letter-spacing: -.01em; z-index: 1; pointer-events: none;
+  word-break: break-word; text-shadow: 0 18px 50px rgba(0,0,0,.35);
+  opacity: 0; transform: translate3d(0, 26px, 0) scale(.94);
+  transition: transform .62s cubic-bezier(.22, 1, .36, 1) .06s, opacity .48s ease .06s;
+  will-change: transform, opacity;
+}
+.detail.show .ref-bigtitle {
+  opacity: 1; transform: translate3d(0, 0, 0) scale(1);
+}
+.ref-poster {
+  position: relative; z-index: 2; width: var(--posterW); aspect-ratio: 2 / 3;
+  border-radius: 6px 6px 0 0; overflow: hidden; box-shadow: 0 18px 46px rgba(0,0,0,.68);
+  border: 1px solid rgba(255,255,255,.2); border-bottom: 0;
+  opacity: 0; transform: translate3d(0, 38px, 0) scale(.86);
+  transition: transform .58s cubic-bezier(.22, 1, .36, 1), opacity .42s ease;
+  will-change: transform, opacity;
+}
+.detail.show .ref-poster {
+  opacity: 1; transform: translate3d(0, 0, 0) scale(1);
+}
 .ref-poster img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .ref-floor-line { width: 100%; height: 2px; background: linear-gradient(90deg, transparent 0%, rgba(255,70,70,.7) 50%, transparent 100%); position: relative; z-index: 6; }
 .ref-mirror-wrap { position: relative; width: 100%; height: clamp(160px, 28svh, 260px); overflow: hidden; background: transparent; -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,.85) 55%, rgba(0,0,0,0) 100%); mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,.85) 55%, rgba(0,0,0,0) 100%); }
 .red-water-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center bottom; filter: hue-rotate(140deg) saturate(3.4) contrast(1.18) brightness(.88); z-index: 1; }
 .ref-mirror-poster { position: relative; z-index: 2; width: var(--posterW); aspect-ratio: 2 / 3; margin: 0 auto; transform: scaleY(-1); transform-origin: center top; opacity: .58; mix-blend-mode: screen; pointer-events: none; -webkit-mask-image: linear-gradient(to top, rgba(0,0,0,1) 0%, rgba(0,0,0,.6) 45%, rgba(0,0,0,0) 88%); mask-image: linear-gradient(to top, rgba(0,0,0,1) 0%, rgba(0,0,0,.6) 45%, rgba(0,0,0,0) 88%); }
 .ref-mirror-poster img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.ref-bottom { position: relative; z-index: 8; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.ref-bottom {
+  position: relative; z-index: 8; display: flex; flex-direction: column; align-items: center; gap: 10px;
+  opacity: 0; transform: translate3d(0, 14px, 0);
+  transition: transform .48s cubic-bezier(.22, 1, .36, 1) .14s, opacity .4s ease .14s;
+}
+.detail.show .ref-bottom {
+  opacity: 1; transform: translate3d(0, 0, 0);
+}
 .ref-desc { max-width: 440px; text-align: center; font: 400 13.5px/1.45 var(--serif); color: rgba(255,255,255,.88); }
 .ref-swipe { display: flex; flex-direction: column; align-items: center; gap: 7px; color: #fff; font: 700 10px/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; width: 100%; padding: 6px 0; }
 .ref-swipe-pill { width: 38px; height: 4px; border-radius: 99px; background: rgba(255,255,255,.85); }
@@ -641,16 +690,19 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   }
   requestAnimationFrame(frame);
 
-  /* ---------- Legendary Portal Transition to music.html ---------- */
+  /* ---------- Smooth, Lag-Free Portal Transition to music.html ---------- */
   const musicBtn = $('musicLaunchBtn');
   const portalFx = $('portalFx');
-  const portalWave = $('portalWave');
   musicBtn.addEventListener('click', () => {
     const rect = musicBtn.getBoundingClientRect();
-    portalWave.style.left = (rect.left + rect.width / 2 - 24) + 'px';
-    portalWave.style.top = (rect.top + rect.height / 2 - 24) + 'px';
-    portalFx.classList.add('active');
-    setTimeout(() => { window.location.href = 'music.html'; }, 780);
+    const px = Math.round(rect.left + rect.width / 2);
+    const py = Math.round(rect.top + rect.height / 2);
+    portalFx.style.setProperty('--px', px + 'px');
+    portalFx.style.setProperty('--py', py + 'px');
+    requestAnimationFrame(() => {
+      portalFx.classList.add('active');
+      setTimeout(() => { window.location.href = 'music.html'; }, 520);
+    });
   });
 
   /* ---------- Same-Page PDF.js Reader ---------- */
@@ -688,18 +740,23 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
     $('dPoster').src = f.poster; $('dPoster').alt = f.t; $('dPosterMirror').src = f.poster;
     $('pdfTitle').textContent = `${f.t} PDF`;
     detail.scrollTop = 0; refStage.style.transform = ''; refStage.style.opacity = '1';
-    detail.classList.add('show');
+    requestAnimationFrame(() => detail.classList.add('show'));
     renderPdfInline(f.pdf || '#');
   }
   function closeDetail() {
     if (!isOpen) return;
-    renderToken++; detail.classList.remove('show'); pdfPages.innerHTML = ''; pdfFrame.src = ''; isOpen = false;
+    renderToken++;
+    detail.classList.remove('show');
+    isOpen = false;
+    setTimeout(() => {
+      if (!isOpen) { pdfPages.innerHTML = ''; pdfFrame.src = ''; }
+    }, 380);
   }
   $('close').onclick = closeDetail;
   $('swipeToPdf').onclick = () => pdfSheet.scrollIntoView({ behavior: 'smooth' });
   $('pdfBackTop').onclick = () => detail.scrollTo({ top: 0, behavior: 'smooth' });
 
-  /* ---------- Admin Panel with Auto-Fill ---------- */
+  /* ---------- Admin Panel with Auto-Fill & GitHub Upload ---------- */
   const REPO = 'itachiuchiha915491-tech/MCUBooks-shelf-';
   const adminModal = $('adminModal'), admStatus = $('admStatus'), bookSuggestions = $('bookSuggestions');
   const setStatus = (msg, isErr) => { admStatus.textContent = msg; admStatus.classList.toggle('err', !!isErr); };
@@ -721,6 +778,130 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
   $('adminBtn').onclick = () => { $('admToken').value = localStorage.getItem('mcu_adm_tok') || ''; refreshSuggestions(); setStatus('', false); adminModal.style.display = 'flex'; };
   $('adminClose').onclick = () => { adminModal.style.display = 'none'; };
+
+  function toBase64(file) {
+    return new Promise((resolve, reject) => {
+      const r = new FileReader();
+      r.onload = () => resolve(String(r.result).split(',')[1]);
+      r.onerror = () => reject(new Error('Failed to read file.'));
+      r.readAsDataURL(file);
+    });
+  }
+
+  async function ghPutFile(path, base64Content, message, token) {
+    const url = `https://api.github.com/repos/${REPO}/contents/${path}`;
+    const headers = {
+      'Authorization': `token ${token}`,
+      'Accept': 'application/vnd.github.v3+json',
+      'Content-Type': 'application/json'
+    };
+    let sha;
+    const getRes = await fetch(url, { headers });
+    if (getRes.ok) {
+      const data = await getRes.json();
+      sha = data.sha;
+    }
+    const body = { message, content: base64Content };
+    if (sha) body.sha = sha;
+    const putRes = await fetch(url, { method: 'PUT', headers, body: JSON.stringify(body) });
+    if (!putRes.ok) {
+      const err = await putRes.json().catch(() => ({}));
+      throw new Error(err.message || `GitHub error (${putRes.status})`);
+    }
+    return putRes.json();
+  }
+
+  $('admPublish').onclick = async () => {
+    const btn = $('admPublish');
+    const token = $('admToken').value.trim();
+    const title = $('admTitle').value.trim();
+    const sub = $('admSub').value.trim() || title.toUpperCase();
+    const year = parseInt($('admYear').value, 10) || 2026;
+    const color = $('admColor').value || '#1f3fb0';
+    const phase = $('admPhase').value || 'AVENGERS';
+    const desc = $('admDesc').value.trim() || `Complete ${title} archive file.`;
+    const skipCover = $('admSkipCover').checked;
+    const coverFile = $('admCover').files[0];
+    const coverNameInput = $('admCoverName').value.trim();
+    const pdfFile = $('admPdf').files[0];
+    const pdfUrlInput = $('admPdfUrl').value.trim();
+
+    if (!token) { setStatus('Please enter your GitHub PAT token.', true); return; }
+    if (!title) { setStatus('Please enter a Book Title.', true); return; }
+
+    localStorage.setItem('mcu_adm_tok', token);
+    const slug = title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    const existing = FILMS.find(f => f.t.toLowerCase() === title.toLowerCase() || f.id === slug);
+
+    btn.disabled = true;
+    try {
+      // 1. Cover image
+      let posterPath = existing ? existing.poster : `${slug}.jpg`;
+      if (skipCover) {
+        if (coverNameInput) posterPath = coverNameInput;
+      } else if (coverFile) {
+        setStatus(`Uploading cover image (${coverFile.name})...`, false);
+        const ext = (coverFile.name.split('.').pop() || 'jpg').toLowerCase();
+        posterPath = `${slug}.${ext}`;
+        const coverB64 = await toBase64(coverFile);
+        await ghPutFile(posterPath, coverB64, `Add cover ${posterPath}`, token);
+      } else if (coverNameInput) {
+        posterPath = coverNameInput;
+      }
+
+      // 2. PDF file or Drive URL
+      let pdfPath = existing ? existing.pdf : '#';
+      if (pdfFile) {
+        setStatus(`Uploading PDF (${pdfFile.name})...`, false);
+        const safeName = pdfFile.name.replace(/[^a-zA-Z0-9._-]/g, '_');
+        pdfPath = `pdfs/${safeName}`;
+        const pdfB64 = await toBase64(pdfFile);
+        await ghPutFile(pdfPath, pdfB64, `Add/update PDF ${pdfPath}`, token);
+      } else if (pdfUrlInput) {
+        pdfPath = pdfUrlInput;
+      }
+
+      // 3. Update books.json
+      setStatus('Updating books.json...', false);
+      const bookObj = {
+        id: existing ? existing.id : slug,
+        t: title,
+        sub,
+        y: year,
+        phase,
+        color,
+        poster: posterPath,
+        pdf: pdfPath,
+        p: desc
+      };
+
+      let extra = [];
+      const bUrl = `https://api.github.com/repos/${REPO}/contents/books.json`;
+      const bRes = await fetch(bUrl, { headers: { 'Authorization': `token ${token}`, 'Accept': 'application/vnd.github.v3+json' } });
+      if (bRes.ok) {
+        const bData = await bRes.json();
+        const decoded = atob(String(bData.content).replace(/\s/g, ''));
+        try { extra = JSON.parse(decoded); if (!Array.isArray(extra)) extra = []; } catch (_) { extra = []; }
+      }
+      const exIdx = extra.findIndex(item => item.id === bookObj.id || (item.t && item.t.toLowerCase() === bookObj.t.toLowerCase()));
+      if (exIdx >= 0) extra[exIdx] = bookObj; else extra.push(bookObj);
+
+      const jsonStr = JSON.stringify(extra, null, 2);
+      const jsonB64 = btoa(unescape(encodeURIComponent(jsonStr)));
+      await ghPutFile('books.json', jsonB64, `Update book ${title}`, token);
+
+      // 4. Update live shelf
+      const fIdx = FILMS.findIndex(f => f.id === bookObj.id || f.t.toLowerCase() === bookObj.t.toLowerCase());
+      if (fIdx >= 0) FILMS[fIdx] = bookObj; else FILMS.push(bookObj);
+      buildShelf();
+      refreshSuggestions();
+      setStatus(`Published "${title}"! GitHub Pages will refresh in ~60s.`, false);
+    } catch (err) {
+      setStatus(`Upload failed: ${err.message}`, true);
+    } finally {
+      btn.disabled = false;
+    }
+  };
 
   fetch('books.json?v=' + Date.now()).then(r => r.ok ? r.json() : []).then(extra => {
     if (Array.isArray(extra) && extra.length) {
