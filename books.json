@@ -97,5 +97,16 @@
     "poster": "hulk.jpg",
     "pdf": "pdfs/Hulk_Bruce_Banner_Complete_Life_Story.pdf",
     "p": "Complete Hulk / Bruce Banner archive file (2.92 MB)."
+  },
+  {
+    "id": "sw3",
+    "t": "Secret Wars 3",
+    "sub": "EVENT FILE",
+    "y": 2015,
+    "phase": "SECRET WARS",
+    "color": "#2e4038",
+    "poster": "secret-wars-3.jpg",
+    "pdf": "pdfs/Secret_Wars_Chapter_3.pdf",
+    "p": "Secret Wars archive (52.34 MB)."
   }
 ]
