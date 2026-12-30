@@ -141,5 +141,16 @@
     "poster": "black-widow.jpg",
     "pdf": "pdfs/Black_Widow_Complete_Life_Story.pdf",
     "p": "Complete Black Widow archive file (3.05 MB)."
+  },
+  {
+    "id": "ironman",
+    "t": "Iron Man",
+    "sub": "TONY STARK",
+    "y": 2008,
+    "phase": "AVENGERS",
+    "color": "#8a1c1c",
+    "poster": "iron-man.jpg",
+    "pdf": "pdfs/Iron_Man_Complete_Life_Story__1_.pdf",
+    "p": "Complete Iron Man archive file (4.47 MB)."
   }
 ]
