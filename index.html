@@ -782,11 +782,14 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
     $('dPoster').alt = f.t;
     $('pdfTitle').textContent = `${f.t} PDF`;
 
-    const openTab = $('pdfOpenTab');
+        const openTab = $('pdfOpenTab');
     if (openTab) {
-      openTab.href = (f.pdf && f.pdf !== '#') ? f.pdf : '#';
+      openTab.href = (f.pdf && f.pdf !== '#')
+        ? `reader.html?file=${encodeURIComponent(f.pdf)}&title=${encodeURIComponent(f.t)}`
+        : '#';
       openTab.style.display = (f.pdf && f.pdf !== '#') ? 'inline-flex' : 'none';
     }
+
 
     detail.scrollTop = 0; refStage.style.transform = ''; refStage.style.opacity = '1';
     requestAnimationFrame(() => detail.classList.add('show'));
