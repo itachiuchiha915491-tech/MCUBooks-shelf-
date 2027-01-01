@@ -152,5 +152,16 @@
     "poster": "iron-man.jpg",
     "pdf": "pdfs/Iron_Man_Complete_Life_Story__1_.pdf",
     "p": "Complete Iron Man archive file (4.47 MB)."
+  },
+  {
+    "id": "sw1",
+    "t": "Secret Wars 1",
+    "sub": "EVENT FILE",
+    "y": 2015,
+    "phase": "SECRET WARS",
+    "color": "#333945",
+    "poster": "secret-wars-1.jpg",
+    "pdf": "https://drive.google.com/file/d/1cmlQ7ZB3Ns6kNPnUOeAQ6KLibd_6efog/view?usp=drivesdk",
+    "p": "Secret Wars archive (36.31 MB)."
   }
 ]
