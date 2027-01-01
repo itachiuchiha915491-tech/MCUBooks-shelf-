@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SURYA M: PDF Reader</title>
+<meta name="theme-color" content="#0e0906">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    height: 100%;
+    background: #0e0906;
+    color: #fff;
+    font-family: "Inter Tight", system-ui, sans-serif;
+  }
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 14px;
+    background: rgba(14, 9, 6, 0.94);
+    border-bottom: 1px solid rgba(255, 224, 185, 0.22);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 32px;
+    padding: 0 12px;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    color: #fff;
+    text-decoration: none;
+    font: 600 10px/1 "Inter Tight", system-ui, sans-serif;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    background: rgba(255, 255, 255, 0.06);
+  }
+  .btn.primary {
+    background: #1F3FB0;
+    border-color: #1F3FB0;
+  }
+  .title {
+    flex: 1;
+    text-align: center;
+    font: 400 clamp(18px, 5vw, 28px)/1 "Anton", Impact, sans-serif;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .viewer {
+    width: 100%;
+    min-height: calc(100svh - 58px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 14px 10px 32px;
+    gap: 12px;
+  }
+  .viewer iframe {
+    width: 100%;
+    height: calc(100svh - 86px);
+    border: 0;
+    border-radius: 8px;
+    background: #1a1410;
+  }
+  .viewer canvas {
+    width: min(100%, 900px) !important;
+    height: auto !important;
+    border-radius: 6px;
+    background: #fff;
+    box-shadow: 0 8px 26px rgba(0, 0, 0, 0.45);
+    display: block;
+  }
+  .status {
+    padding: 48px 20px;
+    text-align: center;
+    color: rgba(255, 244, 230, 0.78);
+    font: 600 12px/1.5 "Inter Tight", system-ui, sans-serif;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="btn" href="index.html">← Back</a>
+    <div class="title" id="docTitle">PDF ARCHIVE</div>
+    <a class="btn primary" id="rawBtn" href="#" target="_blank" rel="noopener">Open Raw</a>
+  </header>
+
+  <main class="viewer" id="viewer">
+    <div class="status" id="status">Loading PDF...</div>
+  </main>
+
+<script>
+(() => {
+  const params = new URLSearchParams(window.location.search);
+  const rawPdf = params.get('file') || '';
+  const title = params.get('title') || 'PDF ARCHIVE';
+
+  document.title = `${title} — SURYA M`;
+  document.getElementById('docTitle').textContent = title;
+  const rawBtn = document.getElementById('rawBtn');
+  const viewer = document.getElementById('viewer');
+  const status = document.getElementById('status');
+
+  if (!rawPdf || rawPdf === '#') {
+    rawBtn.style.display = 'none';
+    status.textContent = 'No PDF link found for this book yet.';
+    return;
+  }
+
+  rawBtn.href = rawPdf;
+
+  // 1. Google Drive link -> fast streaming iframe preview
+  const driveMatch = rawPdf.match(/drive\.google\.com\/file\/d\/([^/]+)/);
+  if (driveMatch) {
+    viewer.innerHTML = `<iframe src="https://drive.google.com/file/d/${driveMatch[1]}/preview" allow="autoplay"></iframe>`;
+    return;
+  }
+
+  // 2. Direct PDF file (GitHub / pdfs/) -> render pages cleanly with PDF.js
+  async function loadPdf() {
+    if (!window.pdfjsLib) {
+      status.textContent = 'Initializing reader...';
+      setTimeout(loadPdf, 200);
+      return;
+    }
+    pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    try {
+      const pdf = await pdfjsLib.getDocument(rawPdf).promise;
+      viewer.innerHTML = '';
+      for (let num = 1; num <= pdf.numPages; num++) {
+        const page = await pdf.getPage(num);
+        const viewport = page.getViewport({ scale: 1.5 });
+        const canvas = document.createElement('canvas');
+        canvas.width = viewport.width;
+        canvas.height = viewport.height;
+        viewer.appendChild(canvas);
+        await page.render({ canvasContext: canvas.getContext('2d'), viewport }).promise;
+      }
+    } catch (_) {
+      status.innerHTML = 'Could not preview inline.<br><br>Tap <strong>OPEN RAW</strong> in the top right to open the PDF directly.';
+    }
+  }
+  loadPdf();
+})();
+</script>
+</body>
+</html>
