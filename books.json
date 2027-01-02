@@ -163,5 +163,16 @@
     "poster": "secret-wars-1.jpg",
     "pdf": "https://drive.google.com/file/d/1cmlQ7ZB3Ns6kNPnUOeAQ6KLibd_6efog/view?usp=drivesdk",
     "p": "Secret Wars archive (36.31 MB)."
+  },
+  {
+    "id": "sw2",
+    "t": "Secret Wars 2",
+    "sub": "EVENT FILE",
+    "y": 2015,
+    "phase": "SECRET WARS",
+    "color": "#3f344d",
+    "poster": "secret-wars-2.jpg",
+    "pdf": "https://drive.google.com/file/d/1jtXcSUOKTLn2bYvPpSCEvHXvdZg4T0q_/view?usp=drivesdk",
+    "p": "Secret Wars archive (64.71 MB)."
   }
 ]
